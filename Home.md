@@ -1,4 +1,4 @@
-## Installation
+## 📦 Installation
 Please refer to the *Installation Guide* for instructions on how to add InputLayers to your unity project.
 
 ## 🧠 General Concept
@@ -38,19 +38,21 @@ Now let's configure 2 layers using InputLayers:
 2. `Popup`, the layer that will handle inputs for when the menu is open.
 
 Since LayeredActions are only active when their corresponding layer is active (on top of the stack), we simply have to:
-* Start with the Base layer active (using the `OnStart` method somewhere in our code).
+* Start with the Base layer active (using the `Start()` method somewhere in our code).
 * Have the actions to open/close our menu respectively enable/disable our `Popup` layer.
 * Handle toggling the circle using the `Base` layer.
 * Handle activating the menu option using the `Popup` layer.
 * Make sure that the action to open/close the menu exists both in the `Base` and `Popup` layers, so it can be both opened and closed.
 
 This will ensure that pressing the `Enter` key will only affect the systems relevant to the system/UI that is currently visible on screen.
-</details>
 
+---
+</details>
 <details><summary><h4>Advanced Example (using Priorities)</h4></summary>
 <i><b>WIP</b></i>
-</details>
 
+---
+</details>
 Naturally, it is best to explore the optional example scenes provided with the InputLayers unity package, and experiment with the code. Though the system may initially seem complex, it is in fact quite simple and easy to use.
 
 If you have any questions or need help understanding these core concepts, feel free to [start a discussion](https://github.com/ELowry/Unity_InputLayers_Documentation/discussions/new/choose).
