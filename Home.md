@@ -1,5 +1,5 @@
 ## 📦 Installation
-Please refer to the *Installation Guide* for instructions on how to add InputLayers to your unity project.
+Please refer to the [Installation Guide](../Installation-Guide) for instructions on how to add InputLayers to your unity project.
 
 ## 🧠 General Concept
 **InputLayers** is a system built on top of Unity's native [Input System](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/manual/index.html). More specifically, it is meant to extend the functionality and usability of [Input Actions](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/manual/Actions.html) (referred to as *InputActions* across this documentation).
@@ -12,9 +12,9 @@ At its core, InputLayers is about letting you easily have multiple systems/UIs/c
 * Having to create and configure dozens of [ActionMaps](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) with the same InputActions assigned to them just to ensure manage inputs for all your systems/UIs/controllers/…
 * Risking the integrity of your input system anytime a new system or UI is added to the game.
 
-To achieve this, InputLayers lets you configure *Layers* sorted into *Priorities* using a dedicated editor window.<br/>You then use *LayeredActions* which belong to a specific Layer in place of the default InputActions.
+To achieve this, InputLayers lets you configure [Layers](../IL_Layer) sorted into [Priorities](../IL_PriorityLayer) using a dedicated editor window.<br/>You then use [LayeredActions](../IL_LayeredAction) which belong to a specific Layer in place of the default InputActions.
 
-Each LayeredAction points to a specific InputActon you have created in the default *UI Builder* editor window, and will react to the InputAction being triggered.<br/>
+Each LayeredAction points to a specific InputActon you have created in the default editor window, and will react to the InputAction being triggered.<br/>
 However, the LayeredAction will only register the input and take effect if the Layer it is attached to is active.<br/>
 And finally, only one Layer can be active at any given time. This works using a simple stack system in which the last layer to have been activated is the only one that can register inputs; and whenever a layer is disabled, the previous layer in the stack takes over.
 
@@ -73,8 +73,21 @@ Here, I will go over the basic components of using InputLayers in both scenarios
 
 ## 💡 Guides & Tips
 
-* ***WIP***
+* **[Installation Guide](../Installation-Guide):** The steps on how to install InputLayers.
+* **[Getting Started](../Getting-Started):** Covers all the basic ways to use InputLayers.
+* **[Extra Resources](../Extra-Resources):** Describes some of the underlying systems used by InputLayers that you may wish to make use of.
 
 ## 🛠️ Codebase
 
-* ***WIP***
+All core InputLayer scripts are stored in the `/Lowry/UI/InputLayers/_Scripts/` folder:
+
+* [`IL_Action.cs`](../IL_Action)
+* [`Il_Layer.cs`](../Il_Layer)
+* [`IL_LayeredAction.cs`](../IL_LayeredAction)
+* [`IL_LayerToggle.cs`](../IL_LayerToggle)
+* [`IL_PriorityLayer`](../IL_PriorityLayer)
+* [`InputLayer.cs`](../InputLayer)
+* [`LayeredAction.cs`](../LayeredAction)
+* [`LayeredUnityAction.cs`](../LayeredUnityAction)
+
+All other included files are dependencies, custom editor displays, and tools used for the sample scenes that you are unlikely to need to interact with directly.
