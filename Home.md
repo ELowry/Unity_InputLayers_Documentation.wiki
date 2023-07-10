@@ -55,7 +55,7 @@ This will ensure that pressing the `Enter` key will only affect the systems rele
 </details>
 Naturally, it is best to explore the optional example scenes provided with the InputLayers unity package, and experiment with the code. Though the system may initially seem complex, it is in fact quite simple and easy to use.
 
-If you have any questions or need help understanding these core concepts, feel free to [start a discussion](discussions/new/choose).
+If you have any questions or need help understanding these core concepts, feel free to [start a discussion](../discussions/new/choose).
 
 ### Usability
 
