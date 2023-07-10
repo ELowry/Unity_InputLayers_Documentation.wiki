@@ -61,13 +61,23 @@ If you have any questions or need help understanding these core concepts, feel f
 
 InputLayers is designed to work great whether you prefer **using C# directly**, or **using the unity inspector**.
 
-Here, I will go over the basic components of using InputLayers in both scenarios:
+I will go over the basic components of using InputLayers in both scenarios. But first, here is some basic info about how you can configure InputLayers:
 
-#### Unity Inspector
+#### – Configuration
+
+All system in InputLayers are based around [Priorities](wiki/IL_PriorityLayer) and [Layers](wiki/Il_Layer).
+
+In order to create and configure these, an editor window is made available in the Unity menu:
+
+You can open this window using the `Window/UI/InputLayers` dropdown menu at the top of Unity.
+
+For more information about using and configuring this window, check out the [Getting Started](wiki/Getting-Started) guide.
+
+#### – Unity Inspector
 
 ***WIP***
 
-#### Code
+#### – Code
 
 ***WIP***
 
