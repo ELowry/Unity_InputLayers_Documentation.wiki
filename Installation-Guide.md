@@ -50,4 +50,4 @@ Just press the **Import** button, and you're set to start using InputLayers!
 
 ## 🤔 What Now?
 
-You can start diving straight into the [code documentation](#%EF%B8%8F-codebase) if that's your thing, or follow the [Getting Started](Getting-Started) guide for a more comprehensive walkthrough!
+You can start diving straight into the [code documentation](Home#%EF%B8%8F-codebase) if that's your thing, or follow the [Getting Started](Getting-Started) guide for a more comprehensive walkthrough!
