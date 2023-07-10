@@ -2,14 +2,14 @@
 Please refer to the [Installation Guide](wiki/Installation-Guide) for instructions on how to add InputLayers to your unity project.
 
 ## 🧠 General Concept
-**InputLayers** is a system built on top of Unity's native [Input System](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/manual/index.html). More specifically, it is meant to extend the functionality and usability of [Input Actions](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/manual/Actions.html) (referred to as *InputActions* across this documentation).
+**InputLayers** is a system built on top of Unity's native [Input System🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/manual/index.html). More specifically, it is meant to extend the functionality and usability of [Input Actions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/manual/Actions.html) (referred to as *InputActions* across this documentation).
 
 The following documentation and accompanying guides require a basic understanding of the InputActions system and how it is configured/used. I will try to be as clear as possible, but I strongly recommend that you first familiarize yourself with InputActions before proceding.
 
 ### What does InputLayers do?
 At its core, InputLayers is about letting you easily have multiple systems/UIs/controllers/… react to the same InputAction without:
 * Having to manually enable/disable input handling for one system if another has taken over.
-* Having to create and configure dozens of [ActionMaps](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) with the same InputActions assigned to them just to ensure manage inputs for all your systems/UIs/controllers/…
+* Having to create and configure dozens of [ActionMaps🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) with the same InputActions assigned to them just to ensure manage inputs for all your systems/UIs/controllers/…
 * Risking the integrity of your input system anytime a new system or UI is added to the game.
 
 To achieve this, InputLayers lets you configure [Layers](wiki/IL_Layer) sorted into [Priorities](wiki/IL_PriorityLayer) using a dedicated editor window.<br/>You then use [LayeredActions](wiki/IL_LayeredAction) which belong to a specific Layer in place of the default InputActions.
@@ -55,7 +55,7 @@ This will ensure that pressing the `Enter` key will only affect the systems rele
 </details>
 Naturally, it is best to explore the optional example scenes provided with the InputLayers unity package, and experiment with the code. Though the system may initially seem complex, it is in fact quite simple and easy to use.
 
-If you have any questions or need help understanding these core concepts, feel free to [start a discussion](https://github.com/ELowry/Unity_InputLayers_Documentation/discussions/new/choose).
+If you have any questions or need help understanding these core concepts, feel free to [start a discussion](discussions/new/choose).
 
 ### Usability
 
