@@ -75,11 +75,50 @@ For more information about using and configuring this window, check out the [Get
 
 #### – Unity Inspector
 
-***WIP***
+Though InputLayers may be better suited as a C# tool for your code, it can also be entirely used within the Unity Inspector.
+
+This means you can control layers and register layered inputs directly from within the Unity Editor window. Two scripts are made available for this purpose:
+
+##### 📄[`IL_LayerToggle.cs`](wiki/IL_LayerToggle)
+
+This script allows you to directly control a given layer. Select the layer you wish to control, and you will then be able to activate/deactivate it either automatically when the `OnStart()` or `OnDestroy()` event methods are called, or manually by calling the ``Activate()` or `Deactivate()` methods from a script or a [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html).
+
+##### 📄[`IL_LayeredAction.cs`](wiki/IL_LayeredAction)
+
+This script serves to give you full control over a [LayeredAction](wiki/LayeredAction).
+
+It will let you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) to a specific Layer, and then control both the layer and InputAction either automatically when the `OnStart()` or `OnDestroy()` event methods are called, or manually using the following methods:
+* `ActivateLayer()`
+* `DeactivateLayer()`
+* `Enable()`
+* `Disable()`
+* `DisableActionMap()` *(The action's parent ActionMap is automatically enabled when calling `Enable()`.)*
 
 #### – Code
 
-***WIP***
+When using InputLayers through code directly, you will mainly be dealing with two elements:
+
+##### 📄[`LayeredAction`](wiki/LayeredAction)
+
+By including a serialized LayeredAction field your scripts, the Inspector will expose some dropdowns allowing you to assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) to a specific Layer.
+
+This will allow you to manage both your InputAction directly, and control the associated layer using the LayeredAction's public `_layer` field.
+
+> It is likely that you will have multiple LayeredActions are assigned to the same layer; activating/deactivating the layer with `LayeredAction._layer.Activate();` and `LayeredAction._layer.Deactivate();` only needs to be done with one of them.
+
+From this point on, you can use the `Enable()` and `Disable()` methods (usually in your `OnStart()` and `OnDestroy()` event methods) to activate/deactivate the script. And, importantly, you can register callbacks to react to the action being pressed using the `onPerformedEvent`, `onStartedEvent` and `onCanceledEvent` events (see [here](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html#UnityEngine_InputSystem_InputAction_started) to understand the difference between them).
+
+This allows you to run some code when the action is performed AND the layer it is assigned to is currently active.
+
+##### 📄[`IL_ScriptableRefs`](wiki/IL_ScriptableRefs)
+
+This singleton ScriptableObject is the central reference point used behind the hood by InputLyaers. In some cases, you may wish to reference it directly in order to:
+
+* React to events such as `r_onActiveLayerChanged` or `r_onCurrentPriorityLayerChanged`.
+* Access core systems such as the `r_priorities` list which contains the hierarchy of priorities/layers defined in the main InputLayers configuration window.
+* Check what layers/priorities are currently active using `r_activeLayer` and `r_activePriorityLayer`.
+
+> **Note:** This script functions as a singleton, so any property starting with `r_` can be accessed directly (ex: `IL_ScriptableRefs.r_activeLayer`), while any method or a public property without the prefix will need to be called using the `Instance` reference (ex: `IL_ScriptableRefs.Instance.GetLayerByName("Base")`).
 
 ## 💡 Guides & Tips
 
@@ -99,5 +138,6 @@ All core InputLayer scripts are stored in the `/Lowry/UI/InputLayers/_Scripts/` 
 * [`InputLayer.cs`](wiki/InputLayer)
 * [`LayeredAction.cs`](wiki/LayeredAction)
 * [`LayeredUnityAction.cs`](wiki/LayeredUnityAction)
+* [`IL_ScriptableRefs.cs`](wiki/IL_ScriptableRefs)
 
 All other included files are dependencies, custom editor displays, and tools used for the sample scenes that you are unlikely to need to interact with directly.
