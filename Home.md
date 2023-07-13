@@ -122,9 +122,14 @@ This singleton ScriptableObject is the central reference point used behind the h
 
 ## 💡 Guides & Tips
 
-##### **[Installation Guide](wiki/Installation-Guide):** The steps on how to install InputLayers.
-##### **[Getting Started](wiki/Getting-Started):** Covers all the basic ways to use InputLayers.
-##### **[Extra Resources](wiki/Extra-Resources):** Describes some of the underlying systems used by InputLayers that you may wish to make use of.
+##### 📖[Installation Guide](wiki/Installation-Guide)
+The steps on how to install InputLayers.
+
+##### 📖[Getting Started](wiki/Getting-Started)
+Covers all the basic ways to use InputLayers.
+
+##### 📖[Extra Resources](wiki/Extra-Resources)
+Describes some of the underlying systems used by InputLayers that you may wish to make use of.
 
 ## 🛠️ Codebase
 
