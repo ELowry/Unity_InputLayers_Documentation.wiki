@@ -1,4 +1,4 @@
-**Namespace:** Lowry.UI.InputLayers
+**Namespace:** `Lowry.UI.InputLayers`
 ```csharp
 public struct InputLayer : IComparable, IComparable<InputLayer>, IEquatable<InputLayer>
 ```
