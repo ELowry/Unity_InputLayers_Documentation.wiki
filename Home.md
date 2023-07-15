@@ -135,14 +135,14 @@ Describes some of the underlying systems used by InputLayers that you may wish t
 
 All core InputLayer scripts are stored in the `/Lowry/UI/InputLayers/_Scripts/` folder:
 
-##### 📄[`IL_Action.cs`](wiki/IL_Action)
-##### 📄[`Il_Layer.cs`](wiki/Il_Layer)
 ##### 📄[`IL_LayeredAction.cs`](wiki/IL_LayeredAction)
 ##### 📄[`IL_LayerToggle.cs`](wiki/IL_LayerToggle)
-##### 📄[`IL_PriorityLayer`](wiki/IL_PriorityLayer)
 ##### 📄[`InputLayer.cs`](wiki/InputLayer)
 ##### 📄[`LayeredAction.cs`](wiki/LayeredAction)
 ##### 📄[`LayeredUnityAction.cs`](wiki/LayeredUnityAction)
+##### 📄[`IL_Action.cs`](wiki/IL_Action)
+##### 📄[`Il_Layer.cs`](wiki/Il_Layer)
+##### 📄[`IL_PriorityLayer`](wiki/IL_PriorityLayer)
 ##### 📄[`IL_ScriptableRefs.cs`](wiki/IL_ScriptableRefs)
 
 All other included files are dependencies, custom editor displays, and tools used for the sample scenes that you are unlikely to need to interact with directly.
