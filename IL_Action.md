@@ -53,24 +53,25 @@ internal bool enabled { get {...} }
 ```
 > `true` if [action](#action) is enabled.
 
+
 ## 📄Methods
 
 ### Enable()
 ```csharp
 internal void Enable () {...}
 ```
-Enables the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) this struct represents.
+> Enables the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) this struct represents.
 
 ### Disable()
 ```csharp
 internal void Disable () {...}
 ```
-Disables the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) this struct represents.
+> Disables the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) this struct represents.
 
 ### GetActionMap()
 ```csharp
 private InputActionMap GetActionMap () {...}
 ```
-For use in the [map](#map) getter.
-
-***Returns:** The [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) this [action](#action) belongs to.*
+> For use in the [map](#map) getter.
+>
+> ***Returns:** The [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) this [action](#action) belongs to.*
