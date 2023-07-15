@@ -2,7 +2,7 @@
 ```csharp
 public struct IL_Action
 ```
-> Used to reference an [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) from the [IL_ScriptableRefs](/IL_ScriptableRefs).[r_actionsAssets](/IL_ScriptableRefs#r_actionsAssets) (of type [InputActionAsset🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionAsset.html)) using a custom inspector.
+> Used to reference an [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) from the [IL_ScriptableRefs](IL_ScriptableRefs).[r_actionsAssets](IL_ScriptableRefs#r_actionsAssets) (of type [InputActionAsset🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionAsset.html)) using a custom inspector.
 
 ## 💡General Information
 
@@ -10,7 +10,7 @@ This structure is mainly for internal use, and it is unlikely that you will need
 
 Its main goal is to expose a custom property drawer for the Unity Inspector that can point to any [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) you have configured within an [InputActionAsset🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionAsset.html) registered in the "Actions Assets" parameter field of the InputLayers editor window.
 
-This is a core component of the [LayeredAction](/LayeredAction) system.
+This is a core component of the [LayeredAction](LayeredAction) system.
 
 ## 📄Fields
 
