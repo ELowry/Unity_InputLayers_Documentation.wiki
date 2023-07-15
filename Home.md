@@ -81,7 +81,7 @@ This means you can control layers and register layered inputs directly from with
 
 ##### 📄[`IL_LayerToggle.cs`](wiki/IL_LayerToggle)
 
-This script allows you to directly control a given layer. Select the layer you wish to control, and you will then be able to activate/deactivate it either automatically when the `OnStart()` or `OnDestroy()` event methods are called, or manually by calling the ``Activate()` or `Deactivate()` methods from a script or a [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html).
+This script allows you to directly control a given layer. Select the layer you wish to control, and you will then be able to activate/deactivate it either automatically when the `OnStart()` or `OnDestroy()` event methods are called, or manually by calling the `Activate()` or `Deactivate()` methods from a script or a [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html).
 
 ##### 📄[`IL_LayeredAction.cs`](wiki/IL_LayeredAction)
 
