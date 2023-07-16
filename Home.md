@@ -141,7 +141,7 @@ All core InputLayer scripts are stored in the `/Lowry/UI/InputLayers/_Scripts/` 
 ##### 📄[`LayeredAction.cs`](wiki/LayeredAction)
 ##### 📄[`LayeredUnityAction.cs`](wiki/LayeredUnityAction)
 ##### 📄[`IL_Action.cs`](wiki/IL_Action)
-##### 📄[`Il_Layer.cs`](wiki/Il_Layer)
+##### 📄[`IL_Layer.cs`](wiki/IL_Layer)
 ##### 📄[`IL_PriorityLayer`](wiki/IL_PriorityLayer)
 ##### 📄[`IL_ScriptableRefs.cs`](wiki/IL_ScriptableRefs)
 
