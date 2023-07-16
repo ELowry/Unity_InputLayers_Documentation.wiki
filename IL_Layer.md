@@ -4,6 +4,7 @@ public sealed class IL_Layer : IComparable<IL_Layer>, IEquatable<IL_Layer>
 ```
 > An individual input layer to be stored within a [IL_ScriptableRefs](IL_ScriptableRefs).[_layers](IL_ScriptableRefs#_layers) `List` and used in placed inside the [IL_ScriptableRefs](IL_ScriptableRefs).[_layers](IL_ScriptableRefs#_layers).
 
+
 ## 💡General Information
 
 This class represents the core element of the InputLayers system, Layers. Layers are stored and organized within the [IL_ScriptableRefs](IL_ScriptableRefs) singleton scriptable object.
@@ -19,6 +20,7 @@ This uses a "stack" system so that as layers are [Deactivate](#Deactivate())d, p
 Each layer is unique and must have a unique [name](#name). This value is used to reference and store the layer.
 
 > ***Note:** Layers are stored inside [IL_PriorityLayer](IL_PriorityLayer)s, which can cause more recently active layers to not take priority when [Activate](Activate())d.*
+
 
 ## 📄Fields
 
@@ -87,7 +89,7 @@ public Action onDeactivated;
 
 ### Activate()
 ```csharp
-public bool? Activate ()
+public bool? Activate () {...}
 ```
 > Tries to activate this layer.
 >
@@ -98,19 +100,19 @@ public bool? Activate ()
 
 ### Deactivate()
 ```csharp
-public void Deactivate ()
+public void Deactivate () {...}
 ```
 > Deactivates a layer; also removes it from the relevant stack if present.
 
 ### Activated()
 ```csharp
-internal void Activated ()
+internal void Activated () {...}
 ```
 > Must be called whenever the layer is activated.
 
 ### Deactivated()
 ```csharp
-internal void Deactivated ()
+internal void Deactivated () {...}
 ```
 > Must be called whenever the layer is deactivated.
 
