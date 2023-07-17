@@ -9,14 +9,14 @@ public class LayeredAction
 
 This class is used as a filtering system for Unity's [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) within the context of InputLayers.
 
-The core concept is that events raised by the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) will only be passed onto this script's [delegates](#📄Delegates) if the [_layer](#_layer) it is registered under is active.
+The core concept is that events raised by the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) will only be passed onto this script's [delegates](#Delegates) if the [_layer](#_layer) it is registered under is active.
 
 ### Usage
 This class is designed to be exposed as a [serialized field🔗](https://docs.unity3d.com/ScriptReference/SerializeField.html) within your own scripts in order to expose its custom property drawer in your Unity Inspector.
 
 This allows you to easily select a specific [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) and the [InputLayer](InputLayer) it should be registered to.
 
-Then, you can simply react to its [delegates](#📄Delegates) in order to perform the desired actions.
+Then, you can simply react to its [delegates](#Delegates) in order to perform the desired actions.
 
 > ***Tip:** In cases where another type of input should trigger the same effect as this [LayeredAction](#) (such as clicking on a button instead of using a controller input to activate it), then you can filter it based on [_layer](#_layer).[_isActive](InputLayer#_isActive), or use the [_layer](#_layer).[onActivated](InputLayer#onActivated) and [_layer](#_layer).[onDeactivated](InputLayer#onDeactivated) events to know if the action's layer is currently active.*
 
