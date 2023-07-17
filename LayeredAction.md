@@ -75,7 +75,7 @@ public void Enable (bool enableMap = false, bool enableAction = false) {...}
 > Initializes this action, enabling it and/or the entire map it belongs to.<br/>
 > The map will remain enabled as long as <see cref="LayeredAction"/>s that belong to it are enabled.
 >
-> **Parameters:**<br/>
+> **Parameters:**
 > * **enableMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be enabled.<br/>
 > The map will remain enabled as long as [LayeredAction](#)s that belong to it are enabled.
 > * **enableAction**: If `true`, the action will be "manually" enabled.
@@ -87,7 +87,7 @@ public void Disable (bool disableMap = false, bool disableAction = false)
 > Closes down this action, disabling it and/or the entire map it belongs to.<br/>
 > The map will remain enabled as long as [LayeredAction](#)s that belong to it are enabled.
 >
-> **Parameters:**<br/>
+> **Parameters:**
 > * **disableMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be disabled.<br/>
 > The map will remain enabled as long as [LayeredAction](#)s that belong to it are enabled.
 > * **disableAction**: If `true`, the action will be "manually" disabled.
