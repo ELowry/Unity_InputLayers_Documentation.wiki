@@ -10,7 +10,7 @@ public sealed class IL_LayeredAction : MonoBehaviour
 
 This script is designed to expose a [LayeredAction](LayeredAction) in the Unity Inspector.
 
-It lets you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) to a specific [IL_Layer](IL_Layer), and then control both the layer and InputAction through configuring its [fields](#📄Fields) in the inspector and by calling its public [methodds](#📄Methods).
+It lets you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) to a specific [IL_Layer](IL_Layer), and then control both the layer and InputAction through configuring its [fields](#Fields) in the inspector and by calling its public [methods](#Methods).
 
 Along with the [IL_LayerToggle](IL_LayerToggle) script, it lets you make full use of InputLayers directly from within the Unity Editor interface.
 
