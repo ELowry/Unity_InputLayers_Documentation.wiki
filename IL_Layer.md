@@ -9,9 +9,9 @@ public sealed class IL_Layer : IComparable<IL_Layer>, IEquatable<IL_Layer>
 
 This class represents the core element of the InputLayers system, Layers. Layers are stored and organized within the [IL_ScriptableRefs](IL_ScriptableRefs) singleton scriptable object.
 
-The basic usage of layers is that only the last one to have been [Activate](#Activate())d is considered active ([_isActive](#_isActive)). So any inputs or systems that rely on a specific layer to be active should only be available/functional when it is.
+The basic usage of layers is that only the last one to have been [Activate](#activate)d is considered active ([_isActive](#_isactive)). So any inputs or systems that rely on a specific layer to be active should only be available/functional when it is.
 
-This uses a "stack" system so that as layers are [Deactivate](#Deactivate())d, previously activated layers become active again.
+This uses a "stack" system so that as layers are [Deactivate](#deactivate)d, previously activated layers become active again.
 
 > **Example:**<br/>
 > In your UI, if a popup appears and activates a new layer when it does; all the character controls (registered to a lower layer using a [LayeredAction](LayeredAction)) will stop responding, whereas the popup's buttons will.<br/>
@@ -19,7 +19,7 @@ This uses a "stack" system so that as layers are [Deactivate](#Deactivate())d, p
 
 Each layer is unique and must have a unique [name](#name). This value is used to reference and store the layer.
 
-> ***Note:** Layers are stored inside [IL_PriorityLayer](IL_PriorityLayer)s, which can cause more recently active layers to not take priority when [Activate](Activate())d.*
+> ***Note:** Layers are stored inside [IL_PriorityLayer](IL_PriorityLayer)s, which can cause more recently active layers to not take priority when [Activate](#activate)d.*
 
 
 ## 📄Fields
