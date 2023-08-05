@@ -81,18 +81,18 @@ This means you can control layers and register layered inputs directly from with
 
 ##### 📄[`IL_LayerToggle.cs`](wiki/IL_LayerToggle)
 
-This script allows you to directly control a given layer. Select the layer you wish to control, and you will then be able to activate/deactivate it either automatically when the `OnStart()` or `OnDestroy()` event methods are called, or manually by calling the `Activate()` or `Deactivate()` methods from a script or a [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html).
+This script allows you to directly control a given layer. Select the layer you wish to control, and you will then be able to activate/deactivate it either automatically when the `OnStart()` or `OnDestroy()` event methods are called, or manually by calling the [`Activate()`](wiki/IL_LayerToggle.#activate) or [`Deactivate()`](wiki/IL_LayerToggle.#deactivate) methods from a script or a [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html).
 
 ##### 📄[`IL_LayeredAction.cs`](wiki/IL_LayeredAction)
 
 This script serves to give you full control over a [LayeredAction](wiki/LayeredAction).
 
 It will let you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) to a specific Layer, and then control both the layer and InputAction either automatically when the `OnStart()` or `OnDestroy()` event methods are called, or manually using the following methods:
-* `ActivateLayer()`
-* `DeactivateLayer()`
-* `Enable()`
-* `Disable()`
-* `DisableActionMap()` *(The action's parent ActionMap is automatically enabled when calling `Enable()`.)*
+* [`ActivateLayer()`](wiki/IL_LayeredAction.#activatelayer)
+* [`DeactivateLayer()`](wiki/IL_LayeredAction.#deactivatelayer)
+* [`Enable()`](wiki/IL_LayeredAction.#enable)
+* [`Disable()`](wiki/IL_LayeredAction.#disable)
+* [`DisableActionMap()`](wiki/IL_LayeredAction.#disableactionmap) *(The action's parent ActionMap is automatically enabled when calling [`Enable()`](wiki/IL_LayeredAction.#enable).)*
 
 #### – Code
 
@@ -106,7 +106,7 @@ This will allow you to manage both your InputAction directly, and control the as
 
 > It is likely that you will have multiple LayeredActions are assigned to the same layer; activating/deactivating the layer with `LayeredAction._layer.Activate();` and `LayeredAction._layer.Deactivate();` only needs to be done with one of them.
 
-From this point on, you can use the `Enable()` and `Disable()` methods (usually in your `OnStart()` and `OnDestroy()` event methods) to activate/deactivate the script. And, importantly, you can register callbacks to react to the action being pressed using the `onPerformedEvent`, `onStartedEvent` and `onCanceledEvent` events (see [here](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html#UnityEngine_InputSystem_InputAction_started) to understand the difference between them).
+From this point on, you can use the [`Enable()`](wiki/LayeredAction#enable) and [`Disable()`](wiki/LayeredAction#disable) methods (usually in your `OnStart()` and `OnDestroy()` event methods) to activate/deactivate the script. And, importantly, you can register callbacks to react to the action being pressed using the [`onPerformedEvent`](wiki/LayeredAction#onperformedevent), [`onStartedEvent`](wiki/LayeredAction#onstartedevent) and [`onCanceledEvent`](wiki/LayeredAction#oncanceledevent) events (see [here](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html#UnityEngine_InputSystem_InputAction_started) to understand the difference between them).
 
 This allows you to run some code when the action is performed AND the layer it is assigned to is currently active.
 
@@ -114,9 +114,9 @@ This allows you to run some code when the action is performed AND the layer it i
 
 This singleton ScriptableObject is the central reference point used behind the hood by InputLyaers. In some cases, you may wish to reference it directly in order to:
 
-* React to events such as `r_onActiveLayerChanged` or `r_onCurrentPriorityLayerChanged`.
+* React to events such as [`r_onActiveLayerChanged`](wiki/IL_ScriptableRefs#r_onactivelayerchanged) or [`r_onCurrentPriorityLayerChanged`](wiki/IL_ScriptableRefs#r_oncurrentprioritylayerchanged).
 * Access core systems such as the `r_priorities` list which contains the hierarchy of priorities/layers defined in the main InputLayers configuration window.
-* Check what layers/priorities are currently active using `r_activeLayer` and `r_activePriorityLayer`.
+* Check what layers/priorities are currently active using [`r_activeLayer`](wiki/IL_ScriptableRefs#r_activelayer) and [`r_activePriorityLayer`](wiki/IL_ScriptableRefs#r_activeprioritylayer).
 
 > **Note:** This script functions as a singleton, so any property starting with `r_` can be accessed directly (ex: `IL_ScriptableRefs.r_activeLayer`), while any method or a public property without the prefix will need to be called using the `Instance` reference (ex: `IL_ScriptableRefs.Instance.GetLayerByName("Base")`).
 
