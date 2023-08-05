@@ -41,4 +41,4 @@ public readonly StackableList<IL_Layer> _activeLayers;
 ```csharp
 public bool _hasActiveLayers { get {...} }
 ```
-> ***Returns:** `true` unless [_activeLayers](#_activeLayers) is empty.*
+> ***Returns:** `true` unless [_activeLayers](#_activelayers) is empty.*
