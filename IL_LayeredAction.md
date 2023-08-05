@@ -75,13 +75,13 @@ private bool _disableInputActionOnDestroy = false;
 ```csharp
 private bool _activateLayerOnStart = true;
 ```
-> If `true`, [_layeredAction](#_layeredaction).[_layer](LayeredAction#_layer_) ([InputLayer](InputLayer)) will be enabled when the object is loaded.
+> If `true`, [_layeredAction](#_layeredaction).[_layer](LayeredAction#_layer) ([InputLayer](InputLayer)) will be enabled when the object is loaded.
 
 ### _deactivateLayerOnDestroy
 ```csharp
 private bool _deactivateLayerOnDestroy = true;
 ```
-> If `true`, [_layeredAction](#_layeredaction).[_layer](LayeredAction#_layer_) ([InputLayer](InputLayer)) will be disabled when the object is destroyed.
+> If `true`, [_layeredAction](#_layeredaction).[_layer](LayeredAction#_layer) ([InputLayer](InputLayer)) will be disabled when the object is destroyed.
 
 
 ## 📄Methods
@@ -142,19 +142,19 @@ public void DeactivateLayer ()
 ```csharp
 private void OnStartedEvent (CallbackContext context)
 ```
-> Triggered when [_layeredAction](#_layeredAction) is triggered **IF** [_eventTypeUsed](#_eventTypeUsed) has a value of [ActionEventType](#actionEventType).`started`.
+> Triggered when [_layeredAction](#_layeredAction) is triggered **IF** [_eventTypeUsed](#_eventTypeUsed) has a value of [ActionEventType](#actioneventtype).`started`.
 
 ### OnPerformedEvent(CallbackContext)
 ```csharp
 private void OnPerformedEvent (CallbackContext context)
 ```
-> Triggered when [_layeredAction](#_layeredaction) is triggered **IF** [_eventTypeUsed](#_eventtypeused) has a value of [ActionEventType](#ActionEventType).`performed`.
+> Triggered when [_layeredAction](#_layeredaction) is triggered **IF** [_eventTypeUsed](#_eventtypeused) has a value of [ActionEventType](#actioneventtype).`performed`.
 
 ### OnCanceledEvent(CallbackContext)
 ```csharp
 private void OnCanceledEvent (CallbackContext context)
 ```
-> Triggered when [_layeredAction](#_layeredaction) is triggered **IF** [_eventTypeUsed](#_eventtypeused) has a value of [ActionEventType](#ActionEventType).`canceled`.
+> Triggered when [_layeredAction](#_layeredaction) is triggered **IF** [_eventTypeUsed](#_eventtypeused) has a value of [ActionEventType](#actioneventtype).`canceled`.
 
 
 ## 📄Enums
