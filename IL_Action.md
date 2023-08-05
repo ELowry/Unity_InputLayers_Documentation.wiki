@@ -2,7 +2,7 @@
 ```csharp
 public struct IL_Action
 ```
-> Used to reference an [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) from the [IL_ScriptableRefs](IL_ScriptableRefs).[r_actionsAssets](IL_ScriptableRefs#r_actionsAssets) (of type [InputActionAsset🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionAsset.html)) using a custom inspector.
+> Used to reference an [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) from the [IL_ScriptableRefs](IL_ScriptableRefs).[r_actionsAssets](IL_ScriptableRefs#r_actionsassets) (of type [InputActionAsset🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionAsset.html)) using a custom inspector.
 
 ## 💡General Information
 
