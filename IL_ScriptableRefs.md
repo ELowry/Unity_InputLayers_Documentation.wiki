@@ -26,13 +26,13 @@ You will need to reference this script whenever you wish to interact directly wi
 ```csharp
 public static List<InputActionAsset> r_actionsAssets { get {...} set {...} }
 ```
-> The current asset file used to define all inputs.
+> The current [InputActionAsset](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionAsset.html) file used to define all inputs.
 
 ### r_priorities
 ```csharp
 public static List<IL_PriorityLayer> r_priorities { ger {...} }
 ```
-> The main list of layers split into priorities.
+> The main list of [IL_Layer](IL_Layer)s split into [IL_PriorityLayer](IL_PriorityLayer)s (aka. priorities).
 
 ### r_activeLayer
 ```csharp
