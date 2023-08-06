@@ -82,7 +82,7 @@ public void Enable (bool enableMap = false, bool enableAction = false) {...}
 
 ### Disable(bool, bool)
 ```csharp
-public void Disable (bool disableMap = false, bool disableAction = false)
+public void Disable (bool disableMap = false, bool disableAction = false) {...}
 ```
 > Closes down this action, disabling it and/or the entire map it belongs to.<br/>
 > The map will remain enabled as long as [LayeredAction](#)s that belong to it are enabled.
