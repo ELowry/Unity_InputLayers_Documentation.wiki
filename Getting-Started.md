@@ -58,3 +58,7 @@ A completed setup will look something like this (but probably with many more lay
 ## ✅ Actually Using It
 
 ***[WIP]***
+
+![The default IL_LayeredAction inspector implementation](https://github.com/ELowry/Unity_InputLayers_Documentation/assets/7792033/b0199234-29eb-4ebb-98e0-7ffd28d5bafe)
+
+![A LayeredAction parameter as displayed within a custom script](https://github.com/ELowry/Unity_InputLayers_Documentation/assets/7792033/88a26e0c-de09-4608-9522-38c3d72e7d5d)
