@@ -57,8 +57,197 @@ A completed setup will look something like this (but probably with many more lay
 
 ## ✅ Actually Using It
 
-***[WIP]***
+InputLayers is now fully configured and ready to use. The next step is going to be setting up [LayeredActions](LayeredAction) for your UIs and components so they can properly react to inputs whenever their corresponsing [InputLayer](IL_InputLayer) is active.
+
+There are two approaches to doing this: you can either set them up for use directly using Unity's inspector, or you can diectlyt include [LayeredActions](LayeredAction) as properties inside your own scripts.
+
+If you are comfortable with coding, and it fits with your workflow, it may be best to go with [the second option](#-option-2-code), which will make debugging significantly easier and is a bit more optimized.
+
+### – OPTION 1: Unity Inspector
+
+This step is quite straightforward: for every button or object that you wish to trigger with inputs filtered by InputLayers, simply add the [`IL_LayeredAction.cs`](IL_LayeredAction) component to it.
 
 ![The default IL_LayeredAction inspector implementation](https://github.com/ELowry/Unity_InputLayers_Documentation/assets/7792033/b0199234-29eb-4ebb-98e0-7ffd28d5bafe)
 
+The `Layered Action` section will allow you to select one of the [InputActions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputAction.html) and one of the [InputLayers](IL_InputLayer) that you previously configured.<br/>
+Whenever the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputAction.html) is triggered, it will execute the `OnEventTriggered()` [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html) below ***IF*** the selected [InputLayers](IL_InputLayer) is **active**.
+
+> For more information regarding the `Action Event Type` dropdown; please refer to the Unity InputSystem documentation on [Action Callbacks🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/manual/Actions.html#action-callbacks).
+
+You will be able to control both the chosen [InputLayer](IL_InputLayer) and [InputActions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputAction.html) either automatically when the `OnStart()` or `OnDestroy()` event methods are called using the various toggles, or manually using the following methods:
+* [`ActivateLayer()`](IL_LayeredAction.#activatelayer)
+* [`DeactivateLayer()`](IL_LayeredAction.#deactivatelayer)
+* [`Enable()`](IL_LayeredAction.#enable)
+* [`Disable()`](IL_LayeredAction.#disable)
+* [`DisableActionMap()`](IL_LayeredAction.#disableactionmap) *(The action's parent ActionMap is automatically enabled when calling [`Enable()`](IL_LayeredAction.#enable).)*
+
+> In some cases, you may need to control layers directly instead of having to reference an [`IL_LayeredAction`](IL_LayeredAction); for this, you can simply use the [`IL_LayerToggle.cs`](IL_LayerToggle) component (more details [here](../#il_layeredactioncs)).
+
+### – OPTION 2: Code
+
+When using InputLayers through code directly, for each script in which you wish to react to inputs filtered by InputLayers, simply include a serialized [`LayeredAction`](LayeredAction) field like so:
+
+```csharp
+// Example:
+[SerializeField]
+private LayeredAction _confirmAction;
+```
+
+This will give you the following view in the inspector:
+
 ![A LayeredAction parameter as displayed within a custom script](https://github.com/ELowry/Unity_InputLayers_Documentation/assets/7792033/88a26e0c-de09-4608-9522-38c3d72e7d5d)
+
+By including a serialized LayeredAction field your scripts, the Inspector will expose some dropdowns allowing you to assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputAction.html) to a specific Layer.
+
+This will allow you to manage both your InputAction directly, and control the associated layer using the LayeredAction's public [`_layer`](LayeredAction#_layer) field:
+
+The `Layered Action` section corresponds to the [`_action`](LayeredAction#_action) field, and will allow you to select one of the [InputActions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputAction.html) and one of the [InputLayers](IL_InputLayer) that you previously configured.<br/>
+Whenever the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputAction.html) is triggered, it will execute the `OnEventTriggered()` [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html) below ***IF*** the selected [InputLayers](IL_InputLayer) is **active**.
+
+In order for the [LayeredAction](IL_LayeredAction) to function, you will need to make use of the [`Enable()`](LayeredAction#enable) and [`Disable()`](LayeredAction#disable) methods (usually in your `OnStart()` and `OnDestroy()` event methods) to activate/deactivate them.
+```csharp
+// Example
+private void Start()
+{
+   _confirmAction.Enable();
+}
+private void OnDestroy()
+{
+   _confirmAction.Disable();
+}
+```
+
+With an action enabled, you can register callbacks to react to the action being pressed using the following events:
+* [`onPerformedEvent`](LayeredAction#onperformedevent)
+* [`onStartedEvent`](LayeredAction#onstartedevent)
+* [`onCanceledEvent`](LayeredAction#oncanceledevent)
+
+```csharp
+// Example
+private void Start()
+{
+   //...
+   _confirmAction.onPerformedEvent += OnConfirmActionPressed;
+}
+private void OnDestroy()
+{
+   _confirmAction.onPerformedEvent -= OnConfirmActionPressed;
+   //...
+}
+
+private void OnConfirmActionPressed(CallbackContext context)
+{
+   // This will execute when the action is performed.
+}
+```
+
+> For more information about this system, please refer to the Unity InputSystem documentation on [Action Callbacks🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/manual/Actions.html#action-callbacks).
+
+With this done, your code registered to one of these events will run when the action is performed ***AND*** the layer it is assigned to is **currently active**.
+
+As for activating/deactivating the [InputLayer](IL_InputLayer) itself, the simples way is to use the [`LayeredAction._layer.Activate();`]() and [`LayeredAction._layer.Deactivate();`]() methods:
+```csharp
+// Example
+private void Start()
+{
+   _confirmAction.layer.Activate();
+   //...
+}
+private void OnDestroy()
+{
+   //...
+   _confirmAction.layer.Deactivate();
+}
+```
+> If you have multiple [LayeredActions](IL_LayeredAction) assigned to the same [InputLayer](IL_InputLayer), then you will only need to call these methods once, and not for each individual [LayeredAction](IL_LayeredAction).
+
+#### Complete Example
+```csharp
+[SerializeField]
+private LayeredAction _confirmAction;
+
+private void Start()
+{
+   _confirmAction.layer.Activate();
+   _confirmAction.onPerformedEvent += OnConfirmActionPressed;
+   _confirmAction.Enable();
+}
+private void OnDestroy()
+{
+   _confirmAction.Disable();
+   _confirmAction.onPerformedEvent -= OnConfirmActionPressed;
+   _confirmAction.layer.Deactivate();
+}
+
+private void OnConfirmActionPressed(CallbackContext context)
+{
+   // This will execute when the action is performed.
+}
+```
+
+#### Handling Clicks
+
+In the case of UI buttons, you may also wish to handle click events through the same code as other inputs. The following methods are available to trigger the events directly:
+* [`PerformAction()`](LayeredAction#performaction)
+* [`StartAction()`](LayeredAction#startaction)
+* [`CancelAction()`](LayeredAction#cancelaction)
+
+```csharp
+// Example
+[SerializeField]
+private UIElements.Button _confirmButton;
+
+private void Start()
+{
+   //...
+   _confirmButton.clicked += OnConfirmButtonClicked;
+}
+private void OnDestroy()
+{
+   _confirmButton.clicked -= OnConfirmButtonClicked;
+   //...
+}
+
+private void OnConfirmButtonClicked()
+{
+   _confirmAction.PerformAction();
+}
+```
+
+This will ensure that even click inputs will only be processed if the correct layer is active.
+
+#### Checking a Layer's Status
+
+In some cases, you may wish to check whether an [Inputlayer](IL_InputLayer) is active before running some code. This can be achieved in 2 ways:
+
+##### – Checking an action's layer status
+
+If you have a specific [LayeredAction](IL_LayeredAction) you wish to check with, you can simply do this:
+```csharp
+// Example
+if(_confirmAction._layer._isActive)
+{
+   // This code will only run when the corresponding layer is active.
+}
+```
+
+##### – Reacting to active layer changes
+
+Or, you can make use of the singleton [ScriptableObject🔗](https://docs.unity3d.com/Manual/class-ScriptableObject.html) [IL_ScriptableRefs](IL_ScriptableRefs) to execute code whenever the currently active changes using the [`r_onActiveLayerChanged`](IL_ScriptableRefs#r_onactivelayerchanged) or [`r_onCurrentPriorityLayerChanged`](IL_ScriptableRefs#r_oncurrentprioritylayerchanged) events.
+```csharp
+// Example
+private void Start()
+{
+   IL_ScriptableRefs.r_onactivelayerchanged += OnActiveInputlayerChanged;
+}
+private void OnDestroy()
+{
+   IL_ScriptableRefs.r_onactivelayerchanged -= OnActiveInputlayerChanged;
+}
+
+private void OnActiveInputlayerChanged(IL_Layer layer)
+{
+   // Here, you can react to which layer has been activated.
+   // Only one layer can be active at any given time; so any other layers will necessarily be inactive.
+}
+```
