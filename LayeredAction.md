@@ -2,19 +2,19 @@
 ```csharp
 public class LayeredAction
 ```
-> Used to represent an [IL_Action](IL_Action) and register its [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html), but filtered to only fire when the desired [InputLayer](InputLayer) ([_layer](#_layer)) is active.
+> Used to represent an [IL_Action](IL_Action) and register its [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputAction.html), but filtered to only fire when the desired [InputLayer](InputLayer) ([_layer](#_layer)) is active.
 
 
 ## 💡General Information
 
-This class is used as a filtering system for Unity's [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) within the context of InputLayers.
+This class is used as a filtering system for Unity's [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputAction.html) within the context of InputLayers.
 
-The core concept is that events raised by the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) will only be passed onto this script's [delegates](#delegates) if the [_layer](#_layer) it is registered under is active.
+The core concept is that events raised by the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputAction.html) will only be passed onto this script's [delegates](#delegates) if the [_layer](#_layer) it is registered under is active.
 
 ### Usage
 This class is designed to be exposed as a [serialized field🔗](https://docs.unity3d.com/ScriptReference/SerializeField.html) within your own scripts in order to expose its custom property drawer in your Unity Inspector.
 
-This allows you to easily select a specific [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) and the [InputLayer](InputLayer) it should be registered to.
+This allows you to easily select a specific [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputAction.html) and the [InputLayer](InputLayer) it should be registered to.
 
 Then, you can simply react to its [delegates](#delegates) in order to perform the desired actions.
 
@@ -27,7 +27,7 @@ Then, you can simply react to its [delegates](#delegates) in order to perform th
 ```csharp
 private IL_Action _action;
 ```
-> Used to represent the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) this acts as a filtered pass-through for.
+> Used to represent the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputAction.html) this acts as a filtered pass-through for.
 
 ## _layer
 ```csharp
@@ -42,7 +42,7 @@ public InputLayer _layer;
 ```csharp
 public string _name { get {...} }
 ```
-> The name of the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) this acts as a filtered pass-through for.
+> The name of the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputAction.html) this acts as a filtered pass-through for.
 
 
 ## 📄Delegates
@@ -76,7 +76,7 @@ public void Enable (bool enableMap = false, bool enableAction = false) {...}
 > The map will remain enabled as long as <see cref="LayeredAction"/>s that belong to it are enabled.
 >
 > **Parameters:**
-> * **enableMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be enabled.<br/>
+> * **enableMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be enabled.<br/>
 > The map will remain enabled as long as [LayeredAction](#)s that belong to it are enabled.
 > * **enableAction**: If `true`, the action will be "manually" enabled.
 
@@ -88,7 +88,7 @@ public void Disable (bool disableMap = false, bool disableAction = false) {...}
 > The map will remain enabled as long as [LayeredAction](#)s that belong to it are enabled.
 >
 > **Parameters:**
-> * **disableMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be disabled.<br/>
+> * **disableMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be disabled.<br/>
 > The map will remain enabled as long as [LayeredAction](#)s that belong to it are enabled.
 > * **disableAction**: If `true`, the action will be "manually" disabled.
 
@@ -96,13 +96,13 @@ public void Disable (bool disableMap = false, bool disableAction = false) {...}
 ```csharp
 public void EnableMap () {...}
 ```
-> Enables the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to.
+> Enables the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to.
 
 ### DisableMap()
 ```csharp
 public void DisableMap () {...}
 ```
-> Tires to disable the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to.
+> Tires to disable the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to.
 
 ### ActionPerformed(InputAction.CallbackContext)
 ```csharp
@@ -110,14 +110,41 @@ public virtual void ActionPerformed (InputAction.CallbackContext context) {...}
 ```
 > Must be called as a result of [_action](#_action) being Performed.
 
+### PerformAction(InputAction.CallbackContext?)
+```csharp
+public virtual void PerformAction(InputAction.CallbackContext? context) {...}
+```
+> Can be called to force the [onPerformedEvent](#onperformedevent) to be triggered as long as [_layer](#_layer) is active.
+> 
+> **Parameters:**
+> * **context**: Should be left as `null` when using this method manually.
+
 ### ActionStarted(InputAction.CallbackContext)
 ```csharp
 public virtual void ActionStarted (InputAction.CallbackContext context) {...}
 ```
 > Must be called as a result of [_action](#_action) being Started.
 
+### StartAction(InputAction.CallbackContext?)
+```csharp
+public virtual void StartAction(InputAction.CallbackContext? context) {...}
+```
+> Can be called to force the [onStartedEvent](#onstartedevent) to be triggered as long as [_layer](#_layer) is active.
+> 
+> **Parameters:**
+> * **context**: Should be left as `null` when using this method manually.
+
 ### ActionCanceled(InputAction.CallbackContext)
 ```csharp
 public virtual void ActionCanceled (InputAction.CallbackContext context) {...}
 ```
 > Must be called as a result of [_action](#_action) being Canceled.
+
+### CancelAction(InputAction.CallbackContext?)
+```csharp
+public virtual void CancelAction(InputAction.CallbackContext? context) {...}
+```
+> Can be called to force the [onCanceledEvent](#oncanceledevent) to be triggered as long as [_layer](#_layer) is active.
+> 
+> **Parameters:**
+> * **context**: Should be left as `null` when using this method manually.
