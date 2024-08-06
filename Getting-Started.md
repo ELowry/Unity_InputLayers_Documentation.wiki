@@ -59,7 +59,7 @@ A completed setup will look something like this (but probably with many more lay
 
 InputLayers is now fully configured and ready to use. The next step is going to be setting up [LayeredActions](LayeredAction) for your UIs and components so they can properly react to inputs whenever their corresponsing [InputLayer](IL_InputLayer) is active.
 
-There are two approaches to doing this: you can either set them up for use directly using Unity's inspector, or you can diectlyt include [LayeredActions](LayeredAction) as properties inside your own scripts.
+There are two approaches to doing this: you can either set them up for use directly using Unity's inspector, or you can simply include [LayeredActions](LayeredAction) as properties inside your own scripts.
 
 If you are comfortable with coding, and it fits with your workflow, it may be best to go with [the second option](#-option-2-code), which will make debugging significantly easier and is a bit more optimized.
 
