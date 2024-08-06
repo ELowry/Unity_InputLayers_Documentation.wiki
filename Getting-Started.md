@@ -49,7 +49,7 @@ Above is the default configuration for InputLayers. This configuration is design
 2. In the `Layers` section, you should set up the number of  [PriorityLayers](IL_PriorityLayer) you wish to use by clicking the `+` button in the bottom right:<br/>![Empty Layers panel](https://github.com/ELowry/Unity_InputLayers_Documentation/assets/7792033/6d340d23-0626-4658-bc1c-4edfd5a80440)
 3. Within a given [PriorityLayer](IL_PriorityLayer), you can then add an [InputLayer](IL_InputLayer) using the dedicated button:<br>![Adding an InputLayer to a PriorityLayer](https://github.com/ELowry/Unity_InputLayers_Documentation/assets/7792033/ff56d553-2e7e-402d-9bce-33b099d74c85)
 4. Name your layer:<br/>![Namng an InputLayer](https://github.com/ELowry/Unity_InputLayers_Documentation/assets/7792033/a748a61b-3ac8-45b0-9ac6-20f963238482)
-   * ***Important*: each player <u>must</u> have a unique name.**
+   * ***Important*: each layer <u>must</u> have a unique name.**
 
 A completed setup will look something like this (but probably with many more layers):
 
