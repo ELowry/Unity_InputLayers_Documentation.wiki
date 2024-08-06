@@ -16,7 +16,7 @@ In order to install Inputlayers into your project, you must first get it from th
 To do this:
 * Go to the [InputLayers page on the Asset Store🔗](https://assetstore.unity.com/packages/slug/259582).
 * *Log in if you have not.*
-* Press the `Add to Cart` or `Add to Mu Assets` button.
+* Press the `Add to Cart` or `Add to My Assets` button.
 
 That's it for the Asset Store; now let's move over to your Unity project.
 
