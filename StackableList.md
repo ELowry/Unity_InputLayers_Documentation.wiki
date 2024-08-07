@@ -5,8 +5,8 @@ public sealed class StackableList<T> : List<T>
 
 > Stores a "stack" of unique items.
 >
-> Using [Push](#Push) will add/move an item to the top of the list [Top](#Top).<br/>
-> Using [Pop](#Pop) will remove an item from the list and return it.
+> Using [Push](#PushT) will add/move an item to the top of the list [Top](#Top).<br/>
+> Using [Pop](#PopT) will remove an item from the list and return it.
 
 ## 💡General Information
 
