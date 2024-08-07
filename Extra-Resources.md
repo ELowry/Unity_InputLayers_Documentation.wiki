@@ -53,13 +53,13 @@ LogMsg("A log about {0}", _name)
 
 When using the above methods, a colorful title can be injected before the log. This is designed to help quickly and easily distinguish the source of the log.
 
-In, order to use this functionality, your class inhabiting from a custom "Lowry" class will need to override the `d_logHeader` value:
+In order to use this functionality, your class inhabiting from a custom "Lowry" class will need to override the `d_logHeader` value:
 
 ```csharp
 protected override string d_logHeader => "[The name of the class, or some other identifyer]";
 ```
 
-For visual clarity, InputLayers always puts these titles betwee, brackets.
+> For visual clarity, InputLayers always puts these titles betwee, brackets.
 
 #### Color
 
