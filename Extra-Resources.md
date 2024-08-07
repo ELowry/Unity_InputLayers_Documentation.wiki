@@ -58,6 +58,24 @@ LogMsg("A log about {_name}").
 LogMsg("A log about {0}", _name)
 ```
 
+### Toggling Debug
+
+An extra feature of these classes is the ability to enable or disable logging for each individual class or class instance either through code, or directly within the Unity inspector.
+
+This is accomplished using a pair of field:
+
+#### _debug
+```csharp
+private bool d_debug;
+```
+> Exposes a toggle in the inspector that only allows an instance of this class to display custom log messages if it is set to `true`.
+
+#### d_debugOverride
+```csharp
+protected static bool d_debugOverride;
+```
+> If overridden to `false`, this value will override [d_debug](#d_debug) and disable custom logging for all instances of this class.
+
 ### Automatic Styling
 
 When using the above methods, a colorful title can be injected before the log. This is designed to help quickly and easily distinguish the source of the log.
