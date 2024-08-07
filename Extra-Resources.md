@@ -1,3 +1,11 @@
+## Usefull Classes
+
+The following are tool classes included with InputLayers:
+
+* [PseudoSerializableDictionary](PseudoSerializableDictionary)
+* [StackableList](StackableList)
+
+
 ## Advanced Logging
 
 When using InputLayers, you are likely to notice the formatted logging that it uses. This is the result of custom versions of default Unity classes with built-in extended logging functionality:
@@ -86,11 +94,3 @@ Here is the list of available colors; which can be modified by editing the `Lowr
 * ![#5c1bab](https://placehold.co/15x15/5c1bab/5c1bab.png) headerPurple
 * ![#2f8f61](https://placehold.co/15x15/2f8f61/2f8f61.png) headerGreen
 * ![#871f51](https://placehold.co/15x15/871f51/871f51.png) headerWine
-
-
-## Other Usefull Classes
-
-The following are tool classes included with InputLayers:
-
-* [PseudoSerializableDictionary](PseudoSerializableDictionary)
-* [StackableList](StackableList)
