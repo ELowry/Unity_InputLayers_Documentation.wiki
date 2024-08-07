@@ -2,8 +2,9 @@
 
 The following are tool classes included with InputLayers:
 
-* [PseudoSerializableDictionary](PseudoSerializableDictionary)
-* [StackableList](StackableList)
+* [SingletonScriptableObject](SingletonScriptableObject): A useful tool to store references accessible from anywhere.
+* [PseudoSerializableDictionary](PseudoSerializableDictionary): A dictionary-like structure that can be serialized.
+* [StackableList](StackableList): A stack-like list class.
 
 
 ## Advanced Logging
