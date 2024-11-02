@@ -48,11 +48,11 @@ LogMsg(_objectToDisplayAsJson, "Something happened");
 
 #### Optimization
 
-For optimization purposes, it is recommended to avoid passing formatted strings, and instead pas elements as arguments:
+For optimization purposes, it is recommended to avoid passing formatted strings, and instead pass elements as arguments:
 
 ```csharp
 // DO NOT DO THIS
-LogMsg("A log about {_name}").
+LogMsg($"A log about {_name}").
 
 // Do this instead
 LogMsg("A log about {0}", _name)
