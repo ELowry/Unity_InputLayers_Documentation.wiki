@@ -52,10 +52,10 @@ For optimization purposes, it is recommended to avoid passing formatted strings,
 
 ```csharp
 // DO NOT DO THIS
-LogMsg($"A log about {_name}").
+LogMsg($"A log about {_name}");
 
 // Do this instead
-LogMsg("A log about {0}", _name)
+LogMsg("A log about {0}", _name);
 ```
 
 ### Toggling Debug
