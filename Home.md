@@ -9,7 +9,7 @@ The following documentation and accompanying guides require a basic understandin
 ### What does InputLayers do?
 At its core, InputLayers is about letting you easily have multiple systems/UIs/controllers/… react to the same InputAction without:
 * Having to manually enable/disable input handling for one system if another has taken over.
-* Having to create and configure dozens of [ActionMaps🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) with the same InputActions assigned to them just to ensure manage inputs for all your systems/UIs/controllers/…
+* Having to create and configure dozens of [ActionMaps🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) with the same InputActions assigned to them just to manage inputs for all your systems/UIs/controllers/…
 * Risking the integrity of your input system anytime a new system or UI is added to the game.
 
 To achieve this, InputLayers lets you configure [Layers](wiki/IL_Layer) sorted into [Priorities](wiki/IL_PriorityLayer) using a dedicated editor window.<br/>You then use [LayeredActions](wiki/IL_LayeredAction) which belong to a specific Layer in place of the default InputActions.
