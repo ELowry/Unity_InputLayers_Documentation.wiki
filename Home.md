@@ -4,7 +4,9 @@ Please refer to the [Installation Guide](wiki/Installation-Guide) for instructio
 ## 🧠 General Concept
 **InputLayers** is a system built on top of Unity's native [Input System🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/index.html). More specifically, it is meant to extend the functionality and usability of [Input Actions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/Actions.html) (referred to as *InputActions* across this documentation).
 
-The following documentation and accompanying guides require a basic understanding of the InputActions system and how it is configured/used. I will try to be as clear as possible, but I strongly recommend that you first familiarize yourself with InputActions before proceding.
+The following documentation and accompanying guides require a basic understanding of the InputActions system and how it is configured/used. I will try to be as clear as possible, but I strongly recommend that you first familiarize yourself with InputActions before proceeding.
+
+> You can also find a [short video introduction🔗](https://www.youtube.com/watch?v=bXEuzpbGlCI) on YouTube that covers the core concepts and shows them in action.
 
 ### What does InputLayers do?
 At its core, InputLayers is about letting you easily have multiple systems/UIs/controllers/… react to the same InputAction without:
