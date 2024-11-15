@@ -10,7 +10,7 @@ public sealed class IL_LayeredAction : MonoBehaviour
 
 This script is designed to expose a [LayeredAction](LayeredAction) in the Unity Inspector.
 
-It lets you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) to a specific [IL_Layer](IL_Layer), and then control both the layer and InputAction through configuring its [fields](#fields) in the inspector and by calling its public [methods](#methods).
+It lets you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputAction.html) to a specific [IL_Layer](IL_Layer), and then control both the layer and InputAction through configuring its [fields](#fields) in the inspector and by calling its public [methods](#methods).
 
 Along with the [IL_LayerToggle](IL_LayerToggle) script, it lets you make full use of InputLayers directly from within the Unity Editor interface.
 
@@ -21,7 +21,7 @@ Along with the [IL_LayerToggle](IL_LayerToggle) script, it lets you make full us
 ```csharp
 private LayeredAction _layeredAction;
 ```
-> Defines the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html) that will trigger the [_onEventTriggered](#_oneventtriggered) IF the correct [IL_Layer](IL_Layer) is active.
+> Defines the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputAction.html) that will trigger the [_onEventTriggered](#_oneventtriggered) IF the correct [IL_Layer](IL_Layer) is active.
 
 ### _eventTypeUsed
 ```csharp
@@ -45,13 +45,13 @@ private bool _enableOnStart = true;
 ```csharp
 private bool _enableActionMapOnStart = true;
 ```
-> If `true`, [_layeredAction](#_layeredAction)'s [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) will be enabled when the object is loaded.
+> If `true`, [_layeredAction](#_layeredAction)'s [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputActionMap.html) will be enabled when the object is loaded.
 
 ### _enableInputActionOnStart
 ```csharp
 private bool _enableInputActionOnStart = true;
 ```
-> If `true`, [_layeredAction](#_layeredaction).[_action](LayeredAction#_action) ([InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html)) will be enabled when the object is loaded.
+> If `true`, [_layeredAction](#_layeredaction).[_action](LayeredAction#_action) ([InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputAction.html)) will be enabled when the object is loaded.
 
 ### _disableOnDestroy
 ```csharp
@@ -63,13 +63,13 @@ private bool _disableOnDestroy = true;
 ```csharp
 private bool _disableActionMapOnDestroy = false;
 ```
-> If `true`, [_layeredAction](#_layeredaction).[_action](LayeredAction#_action) ([InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html)) will be disabled when the object is destroyed.
+> If `true`, [_layeredAction](#_layeredaction).[_action](LayeredAction#_action) ([InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputAction.html)) will be disabled when the object is destroyed.
 
 ### _disableInputActionOnDestroy
 ```csharp
 private bool _disableInputActionOnDestroy = false;
 ```
-> If `true`, [_layeredAction](#_layeredaction).[_action](LayeredAction#_action) ([InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputAction.html)) will be disabled when the object is destroyed.
+> If `true`, [_layeredAction](#_layeredaction).[_action](LayeredAction#_action) ([InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputAction.html)) will be disabled when the object is destroyed.
 
 ### _activateLayerOnStart
 ```csharp
@@ -99,7 +99,7 @@ public void EnableWithParameters (bool enableActionMap, bool enableInputAction)
 > Enables this script's <see cref="_layeredAction"/> and registers the appropriate event based on <see cref="_eventTypeUsed"/>.
 >
 > **Parameters:**
-> * **enableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be enabled.<br/>
+> * **enableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be enabled.<br/>
 > The map will remain enabled as long as [LayeredAction](LayeredAction)s that belong to it are enabled.
 > * **enableInputAction**: If `true`, the action will be "manually" enabled.
 
@@ -116,7 +116,7 @@ public void DisableWithParameters (bool disableActionMap, bool disableInputActio
 > Disables this script's <see cref="_layeredAction"/> and unregisters the appropriate event based on <see cref="_eventTypeUsed"/>.
 >
 > **Parameters:**
-> * **disableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be disabled.<br/>
+> * **disableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be disabled.<br/>
 > The map will remain enabled as long as [LayeredAction](LayeredAction)s that belong to it are enabled.
 > * **disableInputAction**: If `true`, the action will be "manually" disabled.
 
@@ -124,7 +124,7 @@ public void DisableWithParameters (bool disableActionMap, bool disableInputActio
 ```csharp
 public void DisableActionMap ()
 ```
-> Disables the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.6/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to.
+> Disables the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to.
 
 ### ActivateLayer()
 ```csharp
