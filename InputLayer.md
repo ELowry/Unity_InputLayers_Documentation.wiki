@@ -1,7 +1,9 @@
 **Namespace:** `Lowry.UI.InputLayers`
+
 ```csharp
 public struct InputLayer : IComparable, IComparable<InputLayer>, IEquatable<InputLayer>
 ```
+
 > Represents an [IL_Layer](IL_Layer) with an advanced custom inspector.
 
 ## 💡General Information
@@ -15,81 +17,118 @@ This is a core component of the [LayeredAction](LayeredAction) system.
 ## 📄Fields
 
 ### name
+
 ```csharp
 public string name;
 ```
-> The name of the [IL_Layer](IL_Layer) this is meant to represent.<br/>
-> Since layer names must be unique, this serves as the actual reference to the underlying [IL_Layer](IL_Layer).
 
+> The name of the [IL_Layer](IL_Layer) this is meant to represent.  
+> Since layer names must be unique, this serves as the actual reference to the underlying [IL_Layer](IL_Layer).
 
 ## 📄Properties
 
-### _layer
-``` csharp
+### \_layer
+
+```csharp
 public readonly IL_Layer _layer { get {...} }
 ```
+
 > Returns a direct reference to the [IL_Layer](IL_Layer) that this structure represents.
 
 ### onActivated
-``` csharp
+
+```csharp
 public readonly Action onActivated { get {...} set {...} }
 ```
-> The event that gets triggered when the [_layer](#_layer) is activated.
+
+> The event that gets triggered when the [\_layer](#_layer) is activated.
 
 ### onDeactivated
-``` csharp
+
+```csharp
 public readonly Action onDeactivated { get {...} set {...} }
 ```
-> The event that gets triggered when the [_layer](#_layer) is deactivated.
 
-### _priority
-``` csharp
+> The event that gets triggered when the [\_layer](#_layer) is deactivated.
+
+### \_priority
+
+```csharp
 public readonly int? _priority { get {...} }
 ```
-> The id of the [IL_PriorityLayer](IL_PriorityLayer) that this layer belongs to within [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities).<br/>
->Is `null` if the layer does not belong to any [IL_PriorityLayer](IL_PriorityLayer).
 
-### _isActive
-``` csharp
-public readonly bool _isActive{ get {...} }
+> The id of the [IL_PriorityLayer](IL_PriorityLayer) that this layer belongs to within [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities).  
+> Is `null` if the layer does not belong to any [IL_PriorityLayer](IL_PriorityLayer).
+
+### \_isActive
+
+```csharp
+public readonly bool _isActive { get {...} }
 ```
-> `true` when this layer is currently the unique active layer.
 
+> `true` when this layer is currently the unique active layer.
+>
+> **Security:** _Will return `false` on the same frame as the layer was activated on.  
+> Otherwise, an input could be used to activate a layer, and then be triggered on that same layer immediately._
+
+### \_isActiveUnsafe
+
+```csharp
+public readonly bool _isActiveUnsafe { get {...} }
+```
+
+> `true` when this layer is currently the unique active layer, even when called on the same frame the layer was activated on.
+
+### \_isEnabled
+
+```csharp
+public readonly bool _isEnabled { get {...} }
+```
+
+> `true` when this layer is enabled.  
+> **IMPORTANT:** _It may not be active._
 
 ## 📄Methods
 
 ### Activate()
+
 ```csharp
 public readonly bool? Activate () {...}
 ```
-> Tries to activate the [_layer](#_layer).
+
+> Tries to activate the [\_layer](#_layer).
 >
-> ***Returns:***
-> * *`true` when the layer has been activated (or was already active).*
-> * *`false` when the layer has not been activated (it will still be added to the relevant stack).*
-> * *`null` when the layer isn't present inside any of the [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities).*
+> **_Returns:_**
+>
+> - _`true` when the layer has been activated (or was already active)._
+> - _`false` when the layer has not been activated (it will still be added to the relevant stack)._
+> - _`null` when the layer isn't present inside any of the [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities)._
 
-### Dectivate()
+### Deactivate()
+
 ```csharp
-public readonly void Dectivate () {...}
+public readonly void Deactivate () {...}
 ```
-> Tries to deactivate the [_layer](#_layer).
 
+> Deactivates the [\_layer](#_layer).
 
 ## 📄Constructors
 
 ### InputLayer(string)
+
 ```csharp
 public InputLayer (string name_) {...}
 ```
+
 > Sets the layer reference using a layer name `string`.
 
 ### InputLayer(IL_Layer)
+
 ```csharp
 public InputLayer (IL_Layer layer) {...}
 ```
-> Sets the layer reference using a direct reference to an [IL_layer](IL_Layer).
 
+> Sets the layer reference using a direct reference to an [IL_Layer](IL_Layer).
 
 ## 📒Notes
 

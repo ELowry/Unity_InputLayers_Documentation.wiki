@@ -1,165 +1,105 @@
-**Namespace:** `namespace Lowry.UI.InputLayers`
-```csharp
-public sealed class IL_LayeredAction : MonoBehaviour
-```
-> **For use in the Inspector only.**<br/>
-> Allows the use of [LayeredAction](LayeredAction)s in the Unity inspector.
+**Namespace:** `Lowry.UI.InputLayers`
 
+```csharp
+public sealed class IL_LayeredAction : IL_LayeredActionBase<LayeredAction>
+```
+
+> Extends the [IL_LayeredActionBase](IL_LayeredActionBase) class, which it inherits most of its configuration and workflow logic from.
+
+> **For use in the Inspector only.**  
+> Allows the use of [LayeredAction](LayeredAction)s in the Unity inspector.
 
 ## 💡General Information
 
 This script is designed to expose a [LayeredAction](LayeredAction) in the Unity Inspector.
 
-It lets you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputAction.html) to a specific [IL_Layer](IL_Layer), and then control both the layer and InputAction through configuring its [fields](#fields) in the inspector and by calling its public [methods](#methods).
+It lets you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) to a specific [IL_Layer](IL_Layer), and then control both the layer and InputAction through configuring its [fields](#fields) in the inspector and by calling its public [methods](#methods).
 
 Along with the [IL_LayerToggle](IL_LayerToggle) script, it lets you make full use of InputLayers directly from within the Unity Editor interface.
 
+## 📄Properties
+
+### \_\_layeredAction
+
+```csharp
+protected override LayeredAction __layeredAction { get; }
+```
+
+> Overrides the base class property to provide the explicitly assigned [\_layeredAction](#_layeredaction) to its inherited workflow methods.
 
 ## 📄Fields
 
-### _layeredAction
+### \_layeredAction
+
 ```csharp
 private LayeredAction _layeredAction;
 ```
-> Defines the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputAction.html) that will trigger the [_onEventTriggered](#_oneventtriggered) IF the correct [IL_Layer](IL_Layer) is active.
 
-### _eventTypeUsed
+> Defines the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) that will trigger the [\_onEventTriggered](#_oneventtriggered) IF the correct [IL_Layer](IL_Layer) is active.
+
+### \_eventTypeUsed
+
 ```csharp
 private ActionEventType _eventTypeUsed = ActionEventType.performed;
 ```
-> Determines whether [_onEventTriggered](#_oneventtriggered) will trigger when the [_layeredAction](#_layeredaction)'s [onStartedEvent](LayeredAction#onStartedEvent), [onPerformedEvent](LayeredAction#onPerformedEvent) or [onCanceledEvent](LayeredAction#onCanceledEvent) is called.
 
-### _onEventTriggered
+> Determines whether [\_onEventTriggered](#_oneventtriggered) will trigger when the [\_layeredAction](#_layeredaction)'s [onStartedEvent](LayeredAction#onStartedEvent), [onPerformedEvent](LayeredAction#onPerformedEvent) or [onCanceledEvent](LayeredAction#onCanceledEvent) is called.
+
+### \_onEventTriggered
+
 ```csharp
 private UnityEvent _onEventTriggered;
 ```
-> Will be triggered when [_layeredAction](#_layeredaction)'s event corresponding to the value of [_eventTypeUsed](#_eventtypeused) is called IF its corresponding [IL_Layer](IL_Layer) is active.
+> Will be triggered when [\_layeredAction](#_layeredaction)'s event corresponding to the value of [\_eventTypeUsed](#_eventtypeused) is called IF its corresponding [IL_Layer](IL_Layer) is active.
 
-### _enableOnStart
-```csharp
-private bool _enableOnStart = true;
-```
-> If `true`, [_layeredAction](#_layeredaction) will be enabled when the object is loaded.
+> Will be triggered when [\_layeredAction](#_layeredaction)'s event corresponding to the value of [\_eventTypeUsed](#_eventtypeused) is called IF its corresponding [IL_Layer](IL_Layer) is active.
 
-### _enableActionMapOnStart
-```csharp
-private bool _enableActionMapOnStart = true;
-```
-> If `true`, [_layeredAction](#_layeredAction)'s [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputActionMap.html) will be enabled when the object is loaded.
-
-### _enableInputActionOnStart
-```csharp
-private bool _enableInputActionOnStart = true;
-```
-> If `true`, [_layeredAction](#_layeredaction).[_action](LayeredAction#_action) ([InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputAction.html)) will be enabled when the object is loaded.
-
-### _disableOnDestroy
-```csharp
-private bool _disableOnDestroy = true;
-```
-> If `true`, [_layeredAction](#_layeredaction) will be disabled when the object destroyed.
-
-### _disableActionMapOnDestroy
-```csharp
-private bool _disableActionMapOnDestroy = false;
-```
-> If `true`, [_layeredAction](#_layeredaction).[_action](LayeredAction#_action) ([InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputAction.html)) will be disabled when the object is destroyed.
-
-### _disableInputActionOnDestroy
-```csharp
-private bool _disableInputActionOnDestroy = false;
-```
-> If `true`, [_layeredAction](#_layeredaction).[_action](LayeredAction#_action) ([InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputAction.html)) will be disabled when the object is destroyed.
-
-### _activateLayerOnStart
-```csharp
-private bool _activateLayerOnStart = true;
-```
-> If `true`, [_layeredAction](#_layeredaction).[_layer](LayeredAction#_layer) ([InputLayer](InputLayer)) will be enabled when the object is loaded.
-
-### _deactivateLayerOnDestroy
-```csharp
-private bool _deactivateLayerOnDestroy = true;
-```
-> If `true`, [_layeredAction](#_layeredaction).[_layer](LayeredAction#_layer) ([InputLayer](InputLayer)) will be disabled when the object is destroyed.
-
+*(See [IL_LayeredActionBase](IL_LayeredActionBase#fields) for the extensive list of inherited inspector configuration fields).*
 
 ## 📄Methods
 
-### Enable()
-```csharp
-public void Enable ()
-```
-> Calls [EnableWithParameters()](#enablewithparametersbool-bool) with default values of `enableActionMap = true` and `enableInputAction = true`.
+*(See [IL_LayeredActionBase](IL_LayeredActionBase#methods) for the documentation of inherited lifecycle methods, including `Enable()`, `Disable()`, `ActivateLayer()`, `DisableActionMap()` and more).*
 
 ### EnableWithParameters(bool, bool)
+
 ```csharp
-public void EnableWithParameters (bool enableActionMap, bool enableInputAction)
+public override void EnableWithParameters (bool enableActionMap, bool enableInputAction)
 ```
+
 > Enables this script's <see cref="_layeredAction"/> and registers the appropriate event based on <see cref="_eventTypeUsed"/>.
 >
 > **Parameters:**
-> * **enableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be enabled.<br/>
+>
+> - **enableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be enabled.  
 > The map will remain enabled as long as [LayeredAction](LayeredAction)s that belong to it are enabled.
-> * **enableInputAction**: If `true`, the action will be "manually" enabled.
-
-### Disable()
-```csharp
-public void Disable ()
-```
-> Calls [EnableWithParameters()](#disablewithparametersbool-bool) with default values of `disableActionMap = false` and `disableInputAction = false`.
+> - **enableInputAction**: If `true`, the action will be "manually" enabled.
 
 ### DisableWithParameters(bool, bool)
+
 ```csharp
-public void DisableWithParameters (bool disableActionMap, bool disableInputAction)
+public override void DisableWithParameters (bool disableActionMap, bool disableInputAction)
 ```
+
 > Disables this script's <see cref="_layeredAction"/> and unregisters the appropriate event based on <see cref="_eventTypeUsed"/>.
 >
 > **Parameters:**
-> * **disableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be disabled.<br/>
+>
+> - **disableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be disabled.  
 > The map will remain enabled as long as [LayeredAction](LayeredAction)s that belong to it are enabled.
-> * **disableInputAction**: If `true`, the action will be "manually" disabled.
+> - **disableInputAction**: If `true`, the action will be "manually" disabled.
 
-### DisableActionMap()
+### OnEventTriggered(CallbackContext)
+
 ```csharp
-public void DisableActionMap ()
+private void OnEventTriggered (CallbackContext context)
 ```
-> Disables the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to.
 
-### ActivateLayer()
-```csharp
-public void ActivateLayer ()
-```
-> Activates the [IL_Layer](IL_Layer) that [_layeredAction](#_layeredaction).[_action](LayeredAction#_action) belongs to.
-
-### DeactivateLayer()
-```csharp
-public void DeactivateLayer ()
-```
-> Deactivates the [IL_Layer](IL_Layer) that [_layeredAction](#_layeredaction).[_action](LayeredAction#_action) belongs to.
-
-### OnStartedEvent(CallbackContext)
-```csharp
-private void OnStartedEvent (CallbackContext context)
-```
-> Triggered when [_layeredAction](#_layeredAction) is triggered **IF** [_eventTypeUsed](#_eventTypeUsed) has a value of [ActionEventType](#actioneventtype).`started`.
-
-### OnPerformedEvent(CallbackContext)
-```csharp
-private void OnPerformedEvent (CallbackContext context)
-```
-> Triggered when [_layeredAction](#_layeredaction) is triggered **IF** [_eventTypeUsed](#_eventtypeused) has a value of [ActionEventType](#actioneventtype).`performed`.
-
-### OnCanceledEvent(CallbackContext)
-```csharp
-private void OnCanceledEvent (CallbackContext context)
-```
-> Triggered when [_layeredAction](#_layeredaction) is triggered **IF** [_eventTypeUsed](#_eventtypeused) has a value of [ActionEventType](#actioneventtype).`canceled`.
-
+> Triggered when [\_layeredAction](#_layeredaction) is triggered. This method is used as the listener for the internal `LayeredAction` events and invokes the [\_onEventTriggered](#_oneventtriggered) UnityEvent.
 
 ## 📄Enums
 
 ### ActionEventType
+
 ```csharp
 public enum ActionEventType
 {
@@ -168,4 +108,5 @@ public enum ActionEventType
 	canceled
 }
 ```
-> Used to select the type of [LayeredAction](LayeredAction) delegates this script should call the [_onEventTriggered](#_oneventtriggered) UnityEvent for in the inspector.
+
+> Used to select the type of [LayeredAction](LayeredAction) delegates this script should call the [\_onEventTriggered](#_oneventtriggered) UnityEvent for in the inspector.

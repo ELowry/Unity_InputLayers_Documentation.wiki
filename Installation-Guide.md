@@ -5,18 +5,20 @@ InputLayers requires some official Unity packages to function.
 You can download and install these dependencies ahead of time, though the package manager should take care of this automatically when installing InputLayers.
 
 Here is a full list of dependencies:
-* [UI Toolkit🔗](https://docs.unity3d.com/Manual/UIElements.html) *(formerly UI Elements)*
-* [Input System🔗](https://docs.unity3d.com/Manual/com.unity.inputsystem.html)
-* [TextMesh Pro🔗](https://docs.unity3d.com/Manual/com.unity.textmeshpro.html)
+
+- [UI Toolkit🔗](https://docs.unity3d.com/Manual/UIElements.html) _(formerly UI Elements)_
+- [Input System🔗](https://docs.unity3d.com/Manual/com.unity.inputsystem.html)
+- [TextMesh Pro🔗](https://docs.unity3d.com/Manual/com.unity.textmeshpro.html)
 
 ## 🛒 Getting the Asset
 
 In order to install Inputlayers into your project, you must first get it from the Unity Asset Store.
 
 To do this:
-* Go to the [InputLayers page on the Asset Store🔗](https://assetstore.unity.com/packages/slug/259582).
-* *Log in if you have not.*
-* Press the `Add to Cart` or `Add to My Assets` button.
+
+- Go to the [InputLayers page on the Asset Store🔗](https://assetstore.unity.com/packages/slug/259582).
+- _Log in if you have not._
+- Press the `Add to Cart` or `Add to My Assets` button.
 
 That's it for the Asset Store; now let's move over to your Unity project.
 

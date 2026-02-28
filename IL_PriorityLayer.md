@@ -1,7 +1,9 @@
 **Namespace:** `Lowry.UI.InputLayers`
+
 ```csharp
 public sealed class IL_PriorityLayer
 ```
+
 > Used in [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities) to have layers separated by priority levels. Higher priority levels (later in the list) always take precedent as long as they have [IL_ScriptableRefs](IL_ScriptableRefs).[r_activeLayer](IL_ScriptableRefs#r_activeLayer).
 
 ## 💡General Information
@@ -16,29 +18,36 @@ This class exposes a custom property drawer for the Unity Inspector that is used
 
 ## 📄Fields
 
-### _name
+### \_name
+
 ```csharp
-public int _name;
+public string _name;
 ```
+
 > Used to display in the [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities) inspector.
 
-### _layers 
+### \_layers
+
 ```csharp
 public List<IL_Layer> _layers;
 ```
+
 > The layers contained within this priority.
 
-### _activeLayers
+### \_activeLayers
+
 ```csharp
 public readonly StackableList<IL_Layer> _activeLayers;
 ```
-> The layers within this priority which are currently being used.
 
+> The layers within this priority which are currently being used.
 
 ## 📄Properties
 
-### _hasActiveLayers
+### \_hasActiveLayers
+
 ```csharp
 public bool _hasActiveLayers { get {...} }
 ```
-> ***Returns:** `true` unless [_activeLayers](#_activelayers) is empty.*
+
+> _**Returns:** `true` unless [\_activeLayers](#_activelayers) is empty._
