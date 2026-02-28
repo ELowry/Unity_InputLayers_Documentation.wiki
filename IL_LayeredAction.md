@@ -52,8 +52,6 @@ private UnityEvent _onEventTriggered;
 ```
 > Will be triggered when [\_layeredAction](#_layeredaction)'s event corresponding to the value of [\_eventTypeUsed](#_eventtypeused) is called IF its corresponding [IL_Layer](IL_Layer) is active.
 
-> Will be triggered when [\_layeredAction](#_layeredaction)'s event corresponding to the value of [\_eventTypeUsed](#_eventtypeused) is called IF its corresponding [IL_Layer](IL_Layer) is active.
-
 *(See [IL_LayeredActionBase](IL_LayeredActionBase#fields) for the extensive list of inherited inspector configuration fields).*
 
 ## 📄Methods

@@ -30,7 +30,7 @@ This system is based around creating [InputActionMaps🔗](https://docs.unity3d.
 
 - InputLayers is designed to let you use a single [Action🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/Actions.html) for a given input, and re-use it across multiple layers.
     - So for example, if you use `Enter`/`×`/`□` for your "validation" input; you can configure it as a single [Action🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/Actions.html) that will be used for `yes`/`continue`/`confirm`/`next` across all of your UIs.
-- All [Actions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/Actions.html) will automatically have [their `Enable()` and `Disable()` methods](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/Actions.html#using-actions) called by the InputLayers system; so you will not usually be handling this manually.
+- All [Actions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/Actions.html) will automatically have [`Enable()` and `Disable()` methods🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/Actions.html#enable-actions) called by the InputLayers system; so you will not usually be handling this manually.
 - InputLayers uses [Action🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/Actions.html) names as a reference; so if you rename any; it may break your InputLayers configuration.  
   **This _could_ lead to having to manually reassign every [LayeredAction](IL_LayeredAction) you have configured in your project.**
 
