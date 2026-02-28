@@ -53,7 +53,7 @@ Above is the default configuration for InputLayers. This configuration is design
     - You may reference however many you wish.
 2. In the `Layers` section, you should set up the number of [PriorityLayers](IL_PriorityLayer) you wish to use by clicking the `+` button in the bottom right:  
    ![Empty Layers panel](https://github.com/ELowry/Unity_InputLayers_Documentation/assets/7792033/6d340d23-0626-4658-bc1c-4edfd5a80440)
-3. Within a given [PriorityLayer](IL_PriorityLayer), you can then add an [InputLayer](IL_InputLayer) using the dedicated button:  
+3. Within a given [PriorityLayer](IL_PriorityLayer), you can then add an [InputLayer](InputLayer) using the dedicated button:  
    ![Adding an InputLayer to a PriorityLayer](https://github.com/ELowry/Unity_InputLayers_Documentation/assets/7792033/ff56d553-2e7e-402d-9bce-33b099d74c85)
 4. Name your layer:  
    ![Namng an InputLayer](https://github.com/ELowry/Unity_InputLayers_Documentation/assets/7792033/a748a61b-3ac8-45b0-9ac6-20f963238482)
@@ -65,7 +65,7 @@ A completed setup will look something like this (but probably with many more lay
 
 ## ✅ Actually Using It
 
-InputLayers is now fully configured and ready to use. The next step is going to be setting up [LayeredActions](LayeredAction) for your UIs and components so they can properly react to inputs whenever their corresponding [InputLayer](IL_InputLayer) is active.
+InputLayers is now fully configured and ready to use. The next step is going to be setting up [LayeredActions](LayeredAction) for your UIs and components so they can properly react to inputs whenever their corresponding [InputLayer](InputLayer) is active.
 
 There are two approaches to doing this: you can either set them up for use directly using Unity's inspector, or you can simply include [LayeredActions](LayeredAction) as properties inside your own scripts.
 
@@ -77,12 +77,12 @@ This step is quite straightforward: for every button or object that you wish to 
 
 ![The default IL_LayeredAction inspector implementation](https://github.com/ELowry/Unity_InputLayers_Documentation/assets/7792033/b0199234-29eb-4ebb-98e0-7ffd28d5bafe)
 
-The `Layered Action` section will allow you to select one of the [InputActions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) and one of the [InputLayers](IL_InputLayer) that you previously configured.  
-Whenever the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) is triggered, it will execute the `OnEventTriggered()` [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html) below **_IF_** the selected [InputLayers](IL_InputLayer) is **active**.
+The `Layered Action` section will allow you to select one of the [InputActions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) and one of the [InputLayers](InputLayer) that you previously configured.  
+Whenever the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) is triggered, it will execute the `OnEventTriggered()` [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html) below **_IF_** the selected [InputLayers](InputLayer) is **active**.
 
 > For more information regarding the `Action Event Type` dropdown; please refer to the Unity InputSystem documentation on [Action Callbacks🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/Actions.html#action-callbacks).
 
-You will be able to control both the chosen [InputLayer](IL_InputLayer) and [InputActions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) either automatically when the `OnStart()` or `OnDestroy()` event methods are called using the various toggles, or manually using the following methods:
+You will be able to control both the chosen [InputLayer](InputLayer) and [InputActions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) either automatically when the `OnStart()` or `OnDestroy()` event methods are called using the various toggles, or manually using the following methods:
 
 - [`ActivateLayer()`](IL_LayeredActionBase#activatelayer)
 - [`DeactivateLayer()`](IL_LayeredActionBase#deactivatelayer)
@@ -110,8 +110,8 @@ By including a serialized LayeredAction field your scripts, the Inspector will e
 
 This will allow you to manage both your InputAction directly, and control the associated layer using the LayeredAction's public [`_layer`](LayeredAction#_layer) field:
 
-The `Layered Action` section corresponds to the [`_action`](LayeredAction#_action) field, and will allow you to select one of the [InputActions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) and one of the [InputLayers](IL_InputLayer) that you previously configured.  
-Whenever the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) is triggered, it will execute the `OnEventTriggered()` [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html) below **_IF_** the selected [InputLayers](IL_InputLayer) is **active**.
+The `Layered Action` section corresponds to the [`_action`](LayeredAction#_action) field, and will allow you to select one of the [InputActions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) and one of the [InputLayers](InputLayer) that you previously configured.  
+Whenever the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) is triggered, it will execute the `OnEventTriggered()` [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html) below **_IF_** the selected [InputLayers](InputLayer) is **active**.
 
 In order for the [LayeredAction](IL_LayeredAction) to function, you will need to make use of the [`Enable()`](LayeredAction#enable) and [`Disable()`](LayeredAction#disable) methods (usually in your `OnStart()` and `OnDestroy()` event methods) to activate/deactivate them.
 
@@ -156,7 +156,7 @@ private void OnConfirmActionPressed(CallbackContext context)
 
 With this done, your code registered to one of these events will run when the action is performed **_AND_** the layer it is assigned to is **currently active**.
 
-As for activating/deactivating the [InputLayer](IL_InputLayer) itself, the simplest way is to use the [`LayeredAction._layer.Activate();`]() and [`LayeredAction._layer.Deactivate();`]() methods:
+As for activating/deactivating the [InputLayer](InputLayer) itself, the simplest way is to use the [`LayeredAction._layer.Activate();`]() and [`LayeredAction._layer.Deactivate();`]() methods:
 
 ```csharp
 // Example
@@ -172,7 +172,7 @@ private void OnDestroy()
 }
 ```
 
-> If you have multiple [LayeredActions](IL_LayeredAction) assigned to the same [InputLayer](IL_InputLayer), then you will only need to call these methods once, and not for each individual [LayeredAction](IL_LayeredAction).
+> If you have multiple [LayeredActions](IL_LayeredAction) assigned to the same [InputLayer](InputLayer), then you will only need to call these methods once, and not for each individual [LayeredAction](IL_LayeredAction).
 
 #### Complete Example
 
@@ -233,7 +233,7 @@ This will ensure that even click inputs will only be processed if the correct la
 
 #### Checking a Layer's Status
 
-In some cases, you may wish to check whether an [InputLayer](IL_InputLayer) is active before running some code. This can be achieved in 2 ways:
+In some cases, you may wish to check whether an [InputLayer](InputLayer) is active before running some code. This can be achieved in 2 ways:
 
 ##### – Checking an action's layer status
 
