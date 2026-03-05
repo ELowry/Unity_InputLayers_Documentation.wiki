@@ -21,7 +21,7 @@ At its core, InputLayers is about letting you easily have multiple systems/UIs/c
 To achieve this, InputLayers lets you configure [Layers](wiki/IL_Layer) sorted into [Priorities](wiki/IL_PriorityLayer) using a dedicated editor window.  
 You then use [LayeredActions](wiki/IL_LayeredAction) which belong to a specific Layer in place of the default InputActions.
 
-Each LayeredAction points to a specific InputActon you have created in the default editor window, and will react to the InputAction being triggered.  
+Each LayeredAction points to a specific InputAction you have created in the default editor window, and will react to the InputAction being triggered.  
 However, the LayeredAction will only register the input and take effect if the Layer it is attached to is active.  
 And finally, only one Layer can be active at any given time. This works using a simple stack system in which the last layer to have been activated is the only one that can register inputs; and whenever a layer is disabled, the previous layer in the stack takes over.
 

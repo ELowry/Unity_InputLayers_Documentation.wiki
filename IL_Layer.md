@@ -66,7 +66,7 @@ public bool _isActive { get {...} }
 ### \_isActiveUnsafe
 
 ```csharp
-public bool _isActive { get {...} }
+public bool _isActiveUnsafe { get {...} }
 ```
 
 > `true` when this layer is currently the unique active layer, even when called on the same frame the layer was activated on.
@@ -94,7 +94,7 @@ public string name { get {...} set {...} }
 ### onActivated
 
 ```csharp
-public Action onActivated;
+public event Action onActivated;
 ```
 
 > Is called when the layer has just been activated.  
@@ -103,7 +103,7 @@ public Action onActivated;
 ### onDeactivated
 
 ```csharp
-public Action onDeactivated;
+public event Action onDeactivated;
 ```
 
 > Is called when the layer has just been deactivated.  

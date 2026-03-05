@@ -26,7 +26,7 @@ public T item { get {...} }
 ### result
 
 ```csharp
-public StackableList<T>.PopResult result{ get {...} }
+public StackableList<T>.PopResult result { get {...} }
 ```
 
 > Used to store the type of result a [StackableList](StackableList).[Pop(T)](StackableList#PopT) action resulted in in the form of a [StackableList](StackableList).[PopResult](StackableList#PopResult).

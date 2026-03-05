@@ -255,11 +255,11 @@ Or, you can make use of the singleton [ScriptableObject🔗](https://docs.unity3
 // Example
 private void Start()
 {
-   IL_ScriptableRefs.r_onactivelayerchanged += OnActiveInputlayerChanged;
+   IL_ScriptableRefs.r_onActiveLayerChanged += OnActiveInputlayerChanged;
 }
 private void OnDestroy()
 {
-   IL_ScriptableRefs.r_onactivelayerchanged -= OnActiveInputlayerChanged;
+   IL_ScriptableRefs.r_onActiveLayerChanged -= OnActiveInputlayerChanged;
 }
 
 private void OnActiveInputlayerChanged(IL_Layer layer)

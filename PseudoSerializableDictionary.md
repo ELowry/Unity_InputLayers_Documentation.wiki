@@ -36,6 +36,24 @@ public int Count { get {...} }
 
 > _**Returns:** the number of elements currently in the dictionary._
 
+## 📄Constructors
+
+### PseudoSerializableDictionary()
+
+```csharp
+public PseudoSerializableDictionary () {...}
+```
+
+> Initializes a new, empty dictionary.
+
+### PseudoSerializableDictionary(IEnumerable<TKey>, IEnumerable<TValue>)
+
+```csharp
+public PseudoSerializableDictionary (IEnumerable<TKey> keys_, IEnumerable<TValue> values_) {...}
+```
+
+> Initializes a new dictionary populated with an initial set of keys and values.
+
 ## 📄Methods
 
 ### Set(TKey, TValue)

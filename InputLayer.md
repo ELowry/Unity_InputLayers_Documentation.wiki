@@ -38,7 +38,7 @@ public readonly IL_Layer _layer { get {...} }
 ### onActivated
 
 ```csharp
-public readonly Action onActivated { get {...} set {...} }
+public event Action onActivated { add {...} remove {...} }
 ```
 
 > The event that gets triggered when the [\_layer](#_layer) is activated.
@@ -46,7 +46,7 @@ public readonly Action onActivated { get {...} set {...} }
 ### onDeactivated
 
 ```csharp
-public readonly Action onDeactivated { get {...} set {...} }
+public event Action onDeactivated { add {...} remove {...} }
 ```
 
 > The event that gets triggered when the [\_layer](#_layer) is deactivated.

@@ -1,7 +1,7 @@
 **Namespace:** `Lowry.Utils.CodeExtensions`
 
 ```csharp
-public sealed class StackableList<T> : List<T>
+public sealed class StackableList<T> : IReadOnlyList<T>
 ```
 
 > Stores a "stack" of unique items.
@@ -39,10 +39,26 @@ public enum PopResult
 ### Top
 
 ```csharp
-public T Top {get {...} }
+public T Top { get {...} }
 ```
 
 > _**Returns:** the item currently at the top of the stack._
+
+### Count
+
+```csharp
+public int Count { get {...} }
+```
+
+> _**Returns:** how many items are currently in the stack._
+
+### this[int]
+
+```csharp
+public T this[int index] { get {...} }
+```
+
+> _**Returns:** the item found at the specified `index`._
 
 ## 📄Methods
 
@@ -57,7 +73,7 @@ public T Push (T item) {...}
 > **_Returns:_**
 >
 > - _If `default` (usually `null`): The item was added to an empty list._
-> - _If **same as input**: The item was already at the top if the stack.</item>_
+> - _If **same as input**: The item was already at the top if the stack._
 > - _If **other item** of type `T`: The item was added to the top of the stack;  
 >   This returned item was previously at the top of the stack._
 
@@ -70,3 +86,59 @@ public StackableListPopResults<T> Pop (T item) {...}
 > Try to remove an item from the stack.
 >
 > _**Returns:** A [StackableListPopResults](StackableListPopResults) containing an item of type `T` and a [PopResult](#PopResult) that indicates the result of the action._
+
+### Clear()
+
+```csharp
+public void Clear () {...}
+```
+
+> Clears all items from the stack.
+
+### GetEnumerator()
+
+```csharp
+public IEnumerator<T> GetEnumerator () {...}
+```
+
+> _**Returns:** an enumerator that iterates through the items._
+
+### FindIndex(Predicate<T>)
+
+```csharp
+public int FindIndex (Predicate<T> match) {...}
+```
+
+> Searches for an element that matches the conditions defined by the specified predicate, and returns the zero-based index of the first occurrence within the items.
+
+### IndexOf(T)
+
+```csharp
+public int IndexOf (T item) {...}
+```
+
+> Searches for the specified object and returns the zero-based index of the first occurrence within the items.
+
+### Contains(T)
+
+```csharp
+public bool Contains (T item) {...}
+```
+
+> Determines whether the items contain a specified element by using the default equality comparer.
+
+### Find(Predicate<T>)
+
+```csharp
+public T Find (Predicate<T> match) {...}
+```
+
+> Searches for an element that matches the conditions defined by the specified predicate, and returns the first occurrence within the items.
+
+### Exists(Predicate<T>)
+
+```csharp
+public bool Exists (Predicate<T> match) {...}
+```
+
+> Determines whether the items contain elements that match the conditions defined by the specified predicate.
