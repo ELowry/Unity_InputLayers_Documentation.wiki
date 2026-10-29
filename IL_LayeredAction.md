@@ -13,7 +13,7 @@ public sealed class IL_LayeredAction : IL_LayeredActionBase<LayeredAction>
 
 This script is designed to expose a [LayeredAction](LayeredAction) in the Unity Inspector.
 
-It lets you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) to a specific [IL_Layer](IL_Layer), and then control both the layer and InputAction through configuring its [fields](#fields) in the inspector and by calling its public [methods](#methods).
+It lets you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) to a specific [IL_Layer](IL_Layer), and then control both the layer and InputAction through configuring its [fields](#fields) in the inspector and by calling its public [methods](#methods).
 
 Along with the [IL_LayerToggle](IL_LayerToggle) script, it lets you make full use of InputLayers directly from within the Unity Editor interface.
 
@@ -35,7 +35,7 @@ protected override LayeredAction __layeredAction { get; }
 private LayeredAction _layeredAction;
 ```
 
-> Defines the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) that will trigger the [\_onEventTriggered](#_oneventtriggered) IF the correct [IL_Layer](IL_Layer) is active.
+> Defines the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) that will trigger the [\_onEventTriggered](#_oneventtriggered) IF the correct [IL_Layer](IL_Layer) is active.
 
 ### \_eventTypeUsed
 
@@ -68,7 +68,7 @@ public override void EnableWithParameters (bool enableActionMap, bool enableInpu
 >
 > **Parameters:**
 >
-> - **enableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be enabled.  
+> - **enableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be enabled.  
 > The map will remain enabled as long as [LayeredAction](LayeredAction)s that belong to it are enabled.
 > - **enableInputAction**: If `true`, the action will be "manually" enabled.
 
@@ -82,7 +82,7 @@ public override void DisableWithParameters (bool disableActionMap, bool disableI
 >
 > **Parameters:**
 >
-> - **disableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be disabled.  
+> - **disableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be disabled.  
 > The map will remain enabled as long as [LayeredAction](LayeredAction)s that belong to it are enabled.
 > - **disableInputAction**: If `true`, the action will be "manually" disabled.
 

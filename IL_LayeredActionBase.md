@@ -23,7 +23,7 @@ If you are just looking to use a standard action, you should use the [IL_Layered
 protected abstract T __layeredAction { get; }
 ```
 
-> Defines the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) that will trigger the events if the correct [IL_Layer](IL_Layer) is active.  
+> Defines the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) that will trigger the events if the correct [IL_Layer](IL_Layer) is active.  
 > Must be implemented by derived classes to provide the specific `LayeredAction` instance.
 
 ## 📄Fields
@@ -42,7 +42,7 @@ private bool _enableOnStart = true;
 private bool _enableActionMapOnStart = true;
 ```
 
-> If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) associated with [\_\_layeredAction](#__layeredaction) will be enabled when the object is loaded.
+> If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) associated with [\_\_layeredAction](#__layeredaction) will be enabled when the object is loaded.
 
 ### \_enableInputActionOnStart
 
@@ -66,7 +66,7 @@ protected bool _disableOnDestroy = true;
 protected bool _disableActionMapOnDestroy = false;
 ```
 
-> If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) associated with the [\_\_layeredAction](#__layeredaction) will be disabled when the object is destroyed.
+> If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) associated with the [\_\_layeredAction](#__layeredaction) will be disabled when the object is destroyed.
 
 ### \_disableInputActionOnDestroy
 
@@ -134,7 +134,7 @@ public abstract void DisableWithParameters (bool disableActionMap, bool disableI
 public void DisableActionMap ()
 ```
 
-> Disables the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) that [\_\_layeredAction](#__layeredaction) belongs to.
+> Disables the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) that [\_\_layeredAction](#__layeredaction) belongs to.
 
 ### ActivateLayer()
 

@@ -29,7 +29,7 @@ You will need to reference this script whenever you wish to interact directly wi
 public static List<InputActionAsset> r_actionsAssets { get {...} set {...} }
 ```
 
-> The current [InputActionAsset](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionAsset.html) file used to define all inputs.
+> The current [InputActionAsset](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionAsset.html) file used to define all inputs.
 
 ### r_priorities
 
@@ -102,7 +102,7 @@ public void AddMap (InputActionMap map, LayeredAction action) {...}
 >
 > **_Parameters:_**
 >
-> - **map**: The [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) to keep enabled while the action is registered.
+> - **map**: The [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) to keep enabled while the action is registered.
 > - **action**: The action to register for a given map.
 
 ### RemoveMap(InputActionMap, LayeredAction)
@@ -116,7 +116,7 @@ public void RemoveMap (InputActionMap map, LayeredAction action) {...}
 >
 > **_Parameters:_**
 >
-> - **map**: The [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) to no longer keep enabled for the sake of this action.
+> - **map**: The [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) to no longer keep enabled for the sake of this action.
 > - **action**: The action to unregister for a given map.
 
 ### GetLayerByName(string)

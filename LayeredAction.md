@@ -4,19 +4,19 @@
 public class LayeredAction
 ```
 
-> Used to represent an [IL_Action](IL_Action) and register its [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html), but filtered to only fire when the desired [InputLayer](InputLayer) ([\_layer](#_layer)) is active.
+> Used to represent an [IL_Action](IL_Action) and register its [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html), but filtered to only fire when the desired [InputLayer](InputLayer) ([\_layer](#_layer)) is active.
 
 ## 💡General Information
 
-This class is used as a filtering system for Unity's [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) within the context of InputLayers.
+This class is used as a filtering system for Unity's [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) within the context of InputLayers.
 
-The core concept is that events raised by the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) will only be passed onto this script's [delegates](#delegates) if the [\_layer](#_layer) it is registered under is active.
+The core concept is that events raised by the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) will only be passed onto this script's [delegates](#delegates) if the [\_layer](#_layer) it is registered under is active.
 
 ### Usage
 
 This class is designed to be exposed as a [serialized field🔗](https://docs.unity3d.com/ScriptReference/SerializeField.html) within your own scripts in order to expose its custom property drawer in your Unity Inspector.
 
-This allows you to easily select a specific [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) and the [InputLayer](InputLayer) it should be registered to.
+This allows you to easily select a specific [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) and the [InputLayer](InputLayer) it should be registered to.
 
 Then, you can simply react to its [delegates](#delegates) in order to perform the desired actions.
 
@@ -30,7 +30,7 @@ Then, you can simply react to its [delegates](#delegates) in order to perform th
 private IL_Action _action;
 ```
 
-> Used to represent the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) this acts as a filtered pass-through for.
+> Used to represent the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) this acts as a filtered pass-through for.
 
 ## \_layer
 
@@ -48,7 +48,7 @@ public InputLayer _layer;
 public InputAction _inputAction { get {...} }
 ```
 
-> The [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) this acts as a filtered pass-through for.
+> The [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) this acts as a filtered pass-through for.
 
 ### \_name
 
@@ -56,15 +56,15 @@ public InputAction _inputAction { get {...} }
 public string _name { get {...} }
 ```
 
-> The name of the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) this acts as a filtered pass-through for.
+> The name of the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) this acts as a filtered pass-through for.
 
 ### \_type
 
 ```csharp
-public InputActionType _type { get {...} }
+public InputActionType? _type { get {...} }
 ```
 
-> The [InputActionType🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionType.html) of the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) this acts as a filtered pass-through for.
+> The [InputActionType🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionType.html) of the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) this acts as a filtered pass-through for.
 
 ## 📄Delegates
 
@@ -105,7 +105,7 @@ public virtual void Enable (bool enableMap = false, bool enableAction = false) {
 >
 > **Parameters:**
 >
-> - **enableMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be enabled.  
+> - **enableMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be enabled.  
 >   The map will remain enabled as long as [LayeredAction](#)s that belong to it are enabled.
 > - **enableAction**: If `true`, the action will be "manually" enabled.
 
@@ -120,7 +120,7 @@ public virtual void Disable (bool disableMap = false, bool disableAction = false
 >
 > **Parameters:**
 >
-> - **disableMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be disabled.  
+> - **disableMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be disabled.  
 >   The map will remain enabled as long as [LayeredAction](#)s that belong to it are enabled.
 > - **disableAction**: If `true`, the action will be "manually" disabled.
 
@@ -130,7 +130,7 @@ public virtual void Disable (bool disableMap = false, bool disableAction = false
 internal void EnableMap () {...}
 ```
 
-> Enables the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to.
+> Enables the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to.
 
 ### DisableMap()
 
@@ -138,7 +138,7 @@ internal void EnableMap () {...}
 internal void DisableMap () {...}
 ```
 
-> Tries to disable the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to.
+> Tries to disable the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to.
 
 ### ActionPerformed(InputAction.CallbackContext)
 

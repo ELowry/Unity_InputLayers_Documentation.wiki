@@ -4,7 +4,7 @@ Please refer to the [Installation Guide](wiki/Installation-Guide) for instructio
 
 ## 🧠 General Concept
 
-**InputLayers** is a system built on top of Unity's native [Input System🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/index.html). More specifically, it is meant to extend the functionality and usability of [Input Actions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/Actions.html) (referred to as _InputActions_ across this documentation).
+**InputLayers** is a system built on top of Unity's native [Input System🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/manual/index.html). More specifically, it is meant to extend the functionality and usability of [Input Actions🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/manual/Actions.html) (referred to as _InputActions_ across this documentation).
 
 The following documentation and accompanying guides require a basic understanding of the InputActions system and how it is configured/used. I will try to be as clear as possible, but I strongly recommend that you first familiarize yourself with InputActions before proceeding.
 
@@ -15,7 +15,7 @@ The following documentation and accompanying guides require a basic understandin
 At its core, InputLayers is about letting you easily have multiple systems/UIs/controllers/… react to the same InputAction without:
 
 - Having to manually enable/disable input handling for one system if another has taken over.
-- Having to create and configure dozens of [ActionMaps🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputActionMap.html) with the same InputActions assigned to them just to manage inputs for all your systems/UIs/controllers/…
+- Having to create and configure dozens of [ActionMaps🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) with the same InputActions assigned to them just to manage inputs for all your systems/UIs/controllers/…
 - Risking the integrity of your input system anytime a new system or UI is added to the game.
 
 To achieve this, InputLayers lets you configure [Layers](wiki/IL_Layer) sorted into [Priorities](wiki/IL_PriorityLayer) using a dedicated editor window.  
@@ -99,7 +99,7 @@ This script allows you to directly control a given layer. Select the layer you w
 
 This script serves to give you full control over a [LayeredAction](wiki/LayeredAction).
 
-It will let you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) to a specific Layer, and then control both the layer and InputAction either automatically when the `OnStart()` or `OnDestroy()` event methods are called, or manually using the following methods:
+It will let you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) to a specific Layer, and then control both the layer and InputAction either automatically when the `OnStart()` or `OnDestroy()` event methods are called, or manually using the following methods:
 
 - [`ActivateLayer()`](wiki/IL_LayeredActionBase#activatelayer)
 - [`DeactivateLayer()`](wiki/IL_LayeredActionBase#deactivatelayer)
@@ -113,13 +113,13 @@ When using InputLayers through code directly, you will mainly be dealing with tw
 
 ##### 📄[`LayeredAction`](wiki/LayeredAction)
 
-By including a serialized LayeredAction field your scripts, the Inspector will expose some dropdowns allowing you to assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html) to a specific Layer.
+By including a serialized LayeredAction field your scripts, the Inspector will expose some dropdowns allowing you to assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) to a specific Layer.
 
 This will allow you to manage both your InputAction directly, and control the associated layer using the LayeredAction's public `_layer` field.
 
 > It is likely that you will have multiple LayeredActions are assigned to the same layer; activating/deactivating the layer with `LayeredAction._layer.Activate();` and `LayeredAction._layer.Deactivate();` only needs to be done with one of them.
 
-From this point on, you can use the [`Enable()`](wiki/LayeredAction#enable) and [`Disable()`](wiki/LayeredAction#disable) methods (usually in your `OnStart()` and `OnDestroy()` event methods) to activate/deactivate the script. And, importantly, you can register callbacks to react to the action being pressed using the [`onPerformedEvent`](wiki/LayeredAction#onperformedevent), [`onStartedEvent`](wiki/LayeredAction#onstartedevent) and [`onCanceledEvent`](wiki/LayeredAction#oncanceledevent) events (see [here](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html#UnityEngine_InputSystem_InputAction_started) to understand the difference between them).
+From this point on, you can use the [`Enable()`](wiki/LayeredAction#enable) and [`Disable()`](wiki/LayeredAction#disable) methods (usually in your `OnStart()` and `OnDestroy()` event methods) to activate/deactivate the script. And, importantly, you can register callbacks to react to the action being pressed using the [`onPerformedEvent`](wiki/LayeredAction#onperformedevent), [`onStartedEvent`](wiki/LayeredAction#onstartedevent) and [`onCanceledEvent`](wiki/LayeredAction#oncanceledevent) events (see [here](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html#UnityEngine_InputSystem_InputAction_started) to understand the difference between them).
 
 This allows you to run some code when the action is performed AND the layer it is assigned to is currently active.
 
