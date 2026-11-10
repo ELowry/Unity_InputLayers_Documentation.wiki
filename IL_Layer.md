@@ -4,13 +4,13 @@
 public sealed class IL_Layer : IComparable<IL_Layer>, IEquatable<IL_Layer>
 ```
 
-> An individual input layer to be stored within a [IL_ScriptableRefs](IL_ScriptableRefs).[\_layers](IL_ScriptableRefs#_layers) `List` and used in placed inside the [IL_ScriptableRefs](IL_ScriptableRefs).[\_layers](IL_ScriptableRefs#_layers).
+> An individual input layer configured in an [IL_PriorityLayer](IL_PriorityLayer).[\_layers](IL_PriorityLayer#_layers) list and added to its [\_activeLayers](IL_PriorityLayer#_activelayers) stack when activated.
 
 ## 💡General Information
 
 This class represents the core element of the InputLayers system, Layers. Layers are stored and organized within the [IL_ScriptableRefs](IL_ScriptableRefs) singleton scriptable object.
 
-The basic usage of layers is that only the last one to have been [Activate](#activate)d is considered active ([\_isActive](#_isactive)). So any inputs or systems that rely on a specific layer to be active should only be available/functional when it is.
+Only the top layer in the highest-priority non-empty activation stack is selected as active. Within a priority, the last layer to have been [Activate](#activate)d takes priority. Inputs or systems that rely on a specific layer should check [\_isActive](#_isactive), which also excludes the activation frame.
 
 This uses a "stack" system so that as layers are [Deactivate](#deactivate)d, previously activated layers become active again.
 
@@ -51,7 +51,7 @@ private string _name;
 public int? _priority { get {...} }
 ```
 
-> The priority this layer belongs to within the [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities) <see langword="List"/>.
+> The cached zero-based index of this layer's priority within [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities), or `null` if no cached entry exists.
 
 ### \_isActive
 
@@ -89,6 +89,8 @@ public string name { get {...} set {...} }
 > The layer's name  
 > **This must be unique!**
 
+The setter assigns the name directly; it does not enforce uniqueness or rebuild the [lookup caches](IL_ScriptableRefs#getlayerbynamestring).
+
 ## 📄Delegates
 
 ### onActivated
@@ -97,8 +99,7 @@ public string name { get {...} set {...} }
 public event Action onActivated;
 ```
 
-> Is called when the layer has just been activated.  
-> The layer will be active whenever it is at the top of the highest priority (non-empty) [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities)'s [IL_PriorityLayer](IL_PriorityLayer).[\_layers](IL_PriorityLayer#_layers) [StackableList](StackableList).
+> Invoked by [Activated()](#activated) when the manager selects this layer as active, including when it restores a stacked layer. Merely adding a layer beneath a higher priority does not invoke it, nor does activating the already-selected layer again.
 
 ### onDeactivated
 
@@ -106,8 +107,7 @@ public event Action onActivated;
 public event Action onDeactivated;
 ```
 
-> Is called when the layer has just been deactivated.  
-> The layer will be deactivated unless it is at the top of the highest priority (non-empty) [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities)'s [IL_PriorityLayer](IL_PriorityLayer).[\_layers](IL_PriorityLayer#_layers) [StackableList](StackableList).
+> Invoked by [Deactivated()](#deactivated) when this layer stops being selected, including when the last selected layer is removed without a fallback. Removing a waiting layer from a stack does not invoke it.
 
 ## 📄Methods
 
@@ -123,7 +123,7 @@ public bool? Activate () {...}
 >
 > - _`true` when the layer has been activated (or was already active)._
 > - _`false` when the layer has not been activated (it will still be added to the relevant stack)._
-> - _`null` when the layer isn't present inside any of the [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities)._
+> - _`null` when the layer has no entry in the [priority cache](IL_ScriptableRefs#getpriorityil_layer)._
 
 ### Deactivate()
 
@@ -131,7 +131,7 @@ public bool? Activate () {...}
 public void Deactivate () {...}
 ```
 
-> Deactivates a layer; also removes it from the relevant stack if present.
+> Removes this layer from its activation stack if present. If it was selected, the manager first restores the next layer in the same stack, then searches lower priorities if that stack is empty. If no fallback exists, the selected layer and priority become `null`. Removing an absent or waiting layer leaves selection unchanged and does not invoke activation or deactivation events.
 
 ### Activated()
 
@@ -139,7 +139,7 @@ public void Deactivate () {...}
 internal void Activated () {...}
 ```
 
-> Must be called whenever the layer is activated.
+> Records the current frame and invokes [onActivated](#onactivated). Called internally when the manager selects the layer.
 
 ### Deactivated()
 
@@ -147,8 +147,12 @@ internal void Activated () {...}
 internal void Deactivated () {...}
 ```
 
-> Must be called whenever the layer is deactivated.
+> Invokes [onDeactivated](#ondeactivated). Called internally for the previously selected layer when selection changes, including when no layer replaces it.
 
 ## 📒Notes
 
 All the `IComparable` and `IEquatable` implementations are built by comparing [\_name](#_name) values, as each layer has a unique name, which is its primary identifier.
+
+Activating the already-selected layer does not repeat `onActivated` or reset its activation frame. When selection changes, the new layer receives `onActivated` before the previous layer receives `onDeactivated`; bindable change notifications follow. Both selected values and their bindable caches have already been updated when handlers run.
+
+Transition handlers must not throw or synchronously activate/deactivate layers. See [transition callbacks](IL_ScriptableRefs#transition-callbacks) for the full notification sequence and callback requirements.

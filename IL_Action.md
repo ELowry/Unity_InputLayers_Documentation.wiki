@@ -4,7 +4,7 @@
 public struct IL_Action
 ```
 
-> Used to reference an [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) from the [IL_ScriptableRefs](IL_ScriptableRefs).[r_actionsAssets](IL_ScriptableRefs#r_actionsassets) (of type [InputActionAsset🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionAsset.html)) using a custom inspector.
+> Used to reference an [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) from the [InputActionAsset🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionAsset.html) files registered in [IL_ScriptableRefs](IL_ScriptableRefs).[r_actionsAssets](IL_ScriptableRefs#r_actionsassets) using a custom inspector.
 
 ## 💡General Information
 
@@ -14,6 +14,8 @@ Its main goal is to expose a custom property drawer for the Unity Inspector that
 
 This is a core component of the [LayeredAction](LayeredAction) system.
 
+The action and map accessors are `internal`. Successful lookups are cached in this struct; changing [mapId](#mapid), [actionId](#actionid), or the registered assets does not clear those cached references. Failed lookups are retried on later access.
+
 ## 📄Fields
 
 ### mapId
@@ -22,7 +24,7 @@ This is a core component of the [LayeredAction](LayeredAction) system.
 public string mapId;
 ```
 
-> Stores the string ID (GUID) of the target [actionId](#actionId).
+> Stores the string ID (GUID) of the target [InputActionMap](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html).
 
 ### actionId
 
@@ -30,7 +32,7 @@ public string mapId;
 public string actionId;
 ```
 
-> tores the string ID (GUID) of the target [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html?q=InputAction).
+> Stores the string ID (GUID) of the target [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html?q=InputAction).
 
 ## 📄Properties
 
@@ -40,7 +42,7 @@ public string actionId;
 internal InputActionMap map { get {...} }
 ```
 
-> The [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) this [action](#action) belongs to.
+> The [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) matching [mapId](#mapid), found across the registered assets and cached on first success. Returns `null` if the ID is empty or no match exists.
 
 ### action
 
@@ -48,7 +50,7 @@ internal InputActionMap map { get {...} }
 internal InputAction action { get {...} }
 ```
 
-> The [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) this struct represents.
+> The [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) matching [actionId](#actionid) within [map](#map), cached on first success. Returns `null` if the map cannot be resolved, the ID is empty, or no match exists.
 
 ### mapEnabled
 
@@ -56,7 +58,7 @@ internal InputAction action { get {...} }
 internal bool mapEnabled { get {...} }
 ```
 
-> `true` if [map](#map) is enabled.
+> `true` if [map](#map) exists and is enabled; otherwise `false`.
 
 ### enabled
 
@@ -64,7 +66,7 @@ internal bool mapEnabled { get {...} }
 internal bool enabled { get {...} }
 ```
 
-> `true` if [action](#action) is enabled.
+> `true` if [action](#action) exists and is enabled; otherwise `false`.
 
 ## 📄Methods
 
@@ -75,6 +77,7 @@ internal void Enable () {...}
 ```
 
 > Enables the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) this struct represents.
+> Does nothing if the action cannot be resolved.
 
 ### Disable()
 
@@ -83,13 +86,14 @@ internal void Disable () {...}
 ```
 
 > Disables the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html?q=InputAction) this struct represents.
+> Does nothing if the action cannot be resolved.
 
 ### GetActionMap()
 
 ```csharp
-private InputActionMap GetActionMap () {...}
+private readonly InputActionMap GetActionMap () {...}
 ```
 
 > For use in the [map](#map) getter.
 >
-> _**Returns:** The [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) this [action](#action) belongs to._
+> _**Returns:** The first [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) matching [mapId](#mapid) across [r_actionsAssets](IL_ScriptableRefs#r_actionsassets), skipping null assets, or `null` if none matches or the ID is empty._

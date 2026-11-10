@@ -10,7 +10,9 @@ internal sealed class LayeredUnityAction : LayeredAction
 
 This class is used to make [LayeredAction](LayeredAction)s accessible in situations where [UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)s[🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html) are preferable to standard delegates.
 
-The [IL_LayeredAction](IL_LayeredAction) script uses this methodology to ensure InputLayers can be used entirely within the Unity Inspector.
+This is an internal helper, not a component you can add to a GameObject. The current [IL_LayeredAction](IL_LayeredAction) component uses a regular `LayeredAction` and subscribes to its bindable fields; it does not use `LayeredUnityAction`.
+
+The overrides call their base handlers, then check the layer again before invoking the matching UnityEvent. The public inherited `PerformAction()`, `StartAction()`, and `CancelAction()` methods do not pass through these overrides and do not invoke these UnityEvents.
 
 ## 📄Events
 

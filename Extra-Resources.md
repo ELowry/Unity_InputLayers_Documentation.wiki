@@ -1,28 +1,29 @@
-## Usefull Classes
+## Useful Classes
 
 The following are tool classes included with InputLayers:
 
-- [SingletonScriptableObject](SingletonScriptableObject): A useful tool to store references accessible from anywhere.
-- [PseudoSerializableDictionary](PseudoSerializableDictionary): A dictionary-like structure that can be serialized.
-- [StackableList](StackableList): A stack-like list class.
+- [SingletonScriptableObject<T>](SingletonScriptableObject): A ScriptableObject base class with a static `Instance` lookup.
+- [BindableAction<T>](BindableAction): An action that can trigger immediately when initially registered, and can be bound to a `MonoBehaviour` to automatically unsubscribe when destroyed.
+- [BindableList<T>](BindableList): A list that triggers events when items are added, removed, or cleared, and can automatically unsubscribe when bound to a `MonoBehaviour`.
+- [StackableList<T>](StackableList): A list of unique items with push and targeted removal operations.
 
 ## Advanced Logging
 
-When using InputLayers, you are likely to notice the formatted logging that it uses. This is the result of custom versions of default Unity classes with built-in extended logging functionality:
+InputLayers uses base classes that wrap Unity logging through `LowryLogging`:
 
 | Original Class                                                                       | Custom Class          |
 | ------------------------------------------------------------------------------------ | --------------------- |
-| [MonoBehavior🔗](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)        | `LowryBehavior`       |
+| [MonoBehaviour🔗](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)        | `LowryBehaviour`       |
 | [ScriptableObject🔗](https://docs.unity3d.com/ScriptReference/ScriptableObject.html) | `LowryScriptable`     |
 | [Editor🔗](https://docs.unity3d.com/ScriptReference/Editor.html)                     | `LowryEditor`         |
 | [EditorWindow🔗](https://docs.unity3d.com/ScriptReference/EditorWindow.html)         | `LowryEditorWindow`   |
 | [PropertyDrawer🔗](https://docs.unity3d.com/ScriptReference/PropertyDrawer.html)     | `LowryPropertyDrawer` |
 
-These custom classes offer a number of logging tools designed to perform well, and offer better visual clarity when reading logs in the Unity Editor, as well as when exported. Here is a list of the built-in features, and how they can be used/configured:
+`LowryBehaviour` and `LowryScriptable` are in `Lowry.Utils.CodeExtensions`; the editor classes, `LowryLogging`, and `Log` are in `Lowry.Utils`.
 
 ### Logging Methods
 
-The core idea is to replace standard logging methods with custom variants that inject visual information to help identify the class they originate from, and display objects in a human-readable way using JSON.
+The protected logging methods can add a header and, for components, the GameObject name. Object-first overloads serialize the object using `JsonUtility.ToJson(obj, true)`; string-first overloads log a message and can accept a Unity object as context.
 
 | Original Class                                                                         | Custom Class   |
 | -------------------------------------------------------------------------------------- | -------------- |
@@ -30,9 +31,11 @@ The core idea is to replace standard logging methods with custom variants that i
 | [Debug.LogWarning()🔗](https://docs.unity3d.com/ScriptReference/Debug.LogWarning.html) | `LogWarning()` |
 | [Debug.LogError()🔗](https://docs.unity3d.com/ScriptReference/Debug.LogError.html)     | `LogError()`   |
 
-> **Note:** Some variants, like `LowryEditor` may not include the full suite of logging tools as InputLayers does not require them in that context.
+`LowryBehaviour` and `LowryScriptable` provide message, warning, and error overloads for formatting, object serialization, context, and message color. `LowryEditor` and `LowryEditorWindow` provide only `LogMsg(string, Object = null)`, `LogMsg(object, string)`, and `LogError(string)`. `LowryPropertyDrawer` provides `LogMsg(string, Object = null)`, `LogWarning(string)`, and `LogError(string)`. Here, `Object` means `UnityEngine.Object`. All five expose the protected `d_logger` property for access to `LowryLogging`.
 
 #### Example
+
+Inside a `LowryBehaviour` or `LowryScriptable` subclass:
 
 ```csharp
 // Standard approach to logging
@@ -41,12 +44,12 @@ Debug.Log("Something happened", _contextObject);
 
 // Custom logging approach
 LogWarning("Beware!");
-LogMsg(_objectToDisplayAsJson, "Something happened");
+LogMsg((object)_objectToDisplayAsJson, "Something happened");
 ```
 
 #### Optimization
 
-For optimization purposes, it is recommended to avoid passing formatted strings, and instead pass elements as arguments:
+Pass a format string and arguments to defer string formatting until logging is enabled. Interpolation at the call site runs even when logging is disabled. Argument expressions still run in either case, so this is not a guarantee of zero allocations. Here, `_name` is a string:
 
 ```csharp
 // DO NOT DO THIS
@@ -58,37 +61,44 @@ LogMsg("A log about {0}", _name);
 
 ### Toggling Debug
 
-An extra feature of these classes is the ability to enable or disable logging for each individual class or class instance either through code, or directly within the Unity inspector.
+`LowryBehaviour` and `LowryScriptable` use the following fields and `Util_CmdArgs.Instance.displayDebug` to gate all custom messages, warnings, and errors. This does not affect direct calls to `Debug.Log`, `Debug.LogWarning`, or `Debug.LogError`.
 
-This is accomplished using a pair of field:
+The debug gate is evaluated on each access. Changes to these fields, including changes in the Inspector, affect subsequent logging calls.
 
-#### \_debug
+#### d_debug
 
 ```csharp
-private bool d_debug;
+[SerializeField]
+private bool d_debug = true;
 ```
 
-> Exposes a toggle in the inspector that only allows an instance of this class to display custom log messages if it is set to `true`.
+> A private, serialized instance field exposed in the Inspector. It must be `true` for that instance to log.
 
 #### d_debugOverride
 
 ```csharp
-protected static bool d_debugOverride;
+protected static bool d_debugOverride = true;
 ```
 
-> If overridden to `false`, this value will override [d_debug](#d_debug) and disable custom logging for all instances of this class.
+> A protected static field, not an overridable property. Setting it to `false` suppresses subsequent logging calls. Each base class has its own field, shared by its derived classes; it is not a per-subclass toggle. Declaring a same-named field in a derived class does not change the field used by the base class's gate.
+
+#### displayDebug
+
+`Util_CmdArgs.Instance.displayDebug` is always `true` in the Unity Editor. In a player, it is `true` when the `FORCEDEBUG` scripting define is enabled or the executable receives `-displayDebug`. `d_debug` and `d_debugOverride` must also be `true` for logging to be enabled.
+
+`LowryEditor` and `LowryEditorWindow` always create an enabled logger and have no debug toggle. `LowryPropertyDrawer` evaluates `d_debug && Util_CmdArgs.Instance.displayDebug` on each access, where `d_debug` is a protected virtual property that defaults to `true`; it has neither the serialized field nor `d_debugOverride`.
 
 ### Automatic Styling
 
-When using the above methods, a colorful title can be injected before the log. This is designed to help quickly and easily distinguish the source of the log.
+All five base classes provide a virtual `d_logHeader` property, which defaults to `null`. A non-null header is prepended to log messages. Header colors are applied in the Unity Editor; player logs contain plain text without these color tags.
 
-In order to use this functionality, your class inhabiting from a custom "Lowry" class will need to override the `d_logHeader` value:
+Override the property in a derived class:
 
 ```csharp
-protected override string d_logHeader => "[The name of the class, or some other identifyer]";
+protected override string d_logHeader => "[MyClass]";
 ```
 
-> For visual clarity, InputLayers always puts these titles betwee, brackets.
+> Brackets are part of the supplied string; the logger does not add them.
 
 #### Color
 
@@ -96,20 +106,21 @@ By default, different colors are used for various class types:
 
 | Class                 | Default Color                                                         |
 | --------------------- | --------------------------------------------------------------------- |
-| `LowryBehavior`       | ![#8c6119](https://placehold.co/15x15/8c6119/8c6119.png) headerOrange |
+| `LowryBehaviour`       | ![#8c6119](https://placehold.co/15x15/8c6119/8c6119.png) headerOrange |
 | `LowryScriptable`     | ![#a6415a](https://placehold.co/15x15/a6415a/a6415a.png) headerPink   |
 | `LowryEditor`         | ![#2f8f61](https://placehold.co/15x15/2f8f61/2f8f61.png) headerGreen  |
 | `LowryEditorWindow`   | ![#2f8f61](https://placehold.co/15x15/2f8f61/2f8f61.png) headerGreen  |
 | `LowryPropertyDrawer` | ![#2f8f61](https://placehold.co/15x15/2f8f61/2f8f61.png) headerGreen  |
 
-However, in the case of `LowryBehavior` and `LowryScriptable` classes, the color can be overridden like this:
+The header color can be overridden in any of these base classes. This example requires `using Lowry.Utils;`:
 
 ```csharp
 protected override Log.Colors d_logHeaderColor => Log.Colors.headerGrass;
 ```
 
-Here is the list of available colors; which can be modified by editing the `Lowry.Utils.Logs` file:
+`Log.Colors` defines the following values. Their hex codes are set in `Assets/Lowry/Utils/_Scripts/Log.cs`:
 
+- `none`: No color tags.
 - ![#8c6119](https://placehold.co/15x15/8c6119/8c6119.png) headerOrange
 - ![#a6415a](https://placehold.co/15x15/a6415a/a6415a.png) headerPink
 - ![#7d7329](https://placehold.co/15x15/7d7329/7d7329.png) headerGrass

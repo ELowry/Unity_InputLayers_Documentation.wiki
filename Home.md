@@ -1,6 +1,6 @@
 ## 📦 Installation
 
-Please refer to the [Installation Guide](wiki/Installation-Guide) for instructions on how to add InputLayers to your unity project.
+Please refer to the [Installation Guide](Installation-Guide) for instructions on how to add InputLayers to your Unity project.
 
 ## 🧠 General Concept
 
@@ -18,14 +18,17 @@ At its core, InputLayers is about letting you easily have multiple systems/UIs/c
 - Having to create and configure dozens of [ActionMaps🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) with the same InputActions assigned to them just to manage inputs for all your systems/UIs/controllers/…
 - Risking the integrity of your input system anytime a new system or UI is added to the game.
 
-To achieve this, InputLayers lets you configure [Layers](wiki/IL_Layer) sorted into [Priorities](wiki/IL_PriorityLayer) using a dedicated editor window.  
-You then use [LayeredActions](wiki/IL_LayeredAction) which belong to a specific Layer in place of the default InputActions.
+To achieve this, InputLayers lets you configure [Layers](IL_Layer) sorted into [Priorities](IL_PriorityLayer) using a dedicated editor window.  
+You then use [LayeredActions](LayeredAction) which belong to a specific Layer in place of the default InputActions.
 
 Each LayeredAction points to a specific InputAction you have created in the default editor window, and will react to the InputAction being triggered.  
 However, the LayeredAction will only register the input and take effect if the Layer it is attached to is active.  
-And finally, only one Layer can be active at any given time. This works using a simple stack system in which the last layer to have been activated is the only one that can register inputs; and whenever a layer is disabled, the previous layer in the stack takes over.
+At most one layer is the current active layer. Other layers can remain enabled in the stack without receiving input. Within a priority, the most recently activated layer takes over; deactivating it reveals the previous enabled layer.
 
 Priorities simply let you ensure that some layers always take priority over others, regardless of when they were activated. In essence, each priority has its own stack of active layers.
+
+Higher-numbered priorities take precedence. LayeredActions also reject input on the frame a layer becomes active, preventing the same input from immediately passing through to the newly selected layer.
+
 
 ### Examples
 
@@ -60,14 +63,23 @@ This will ensure that pressing the `Enter` key will only affect the systems rele
 
 </details>
 <details><summary><h4>Advanced Example (using Priorities)</h4></summary>
-<i><b>WIP</b></i>
+
+Suppose `Gameplay` and `Inventory` are in priority `0`, and `Pause` is in priority `1`:
+
+1. Activate `Gameplay` when the game begins.
+2. Activate `Inventory` when its panel opens. It covers `Gameplay` because it was activated later in the same priority.
+3. Activate `Pause` when pausing. It covers both lower-priority layers, even if one is activated again afterward.
+4. Deactivate `Pause` when resuming. The top enabled layer in priority `0` takes over.
+5. Deactivate `Inventory` when closing it to return input to `Gameplay`.
+
+Closing a panel does not deactivate a layer by itself. Connect panel visibility changes to the corresponding `Activate()` and `Deactivate()` calls.
 
 ---
 
 </details>
 Naturally, it is best to explore the optional example scenes provided with the InputLayers unity package, and experiment with the code. Though the system may initially seem complex, it is in fact quite simple and easy to use.
 
-If you have any questions or need help understanding these core concepts, feel free to [start a discussion](../discussions/new/choose).
+If you have any questions or need help understanding these core concepts, feel free to [start a discussion](https://github.com/ELowry/Unity_InputLayers_Documentation/discussions/new/choose).
 
 ### Usability
 
@@ -77,13 +89,13 @@ I will go over the basic components of using InputLayers in both scenarios. But 
 
 #### – Configuration
 
-All system in InputLayers are based around [Priorities](wiki/IL_PriorityLayer) and [Layers](wiki/Il_Layer).
+InputLayers is based around [Priorities](IL_PriorityLayer) and [Layers](IL_Layer).
 
 In order to create and configure these, an editor window is made available in the Unity menu:
 
 You can open this window using the `Window/UI/InputLayers` dropdown menu at the top of Unity.
 
-For more information about using and configuring this window, check out the [Getting Started](wiki/Getting-Started) guide.
+For more information about using and configuring this window, check out the [Getting Started](Getting-Started) guide.
 
 #### – Unity Inspector
 
@@ -91,84 +103,108 @@ Though InputLayers may be better suited as a C# tool for your code, it can also 
 
 This means you can control layers and register layered inputs directly from within the Unity Editor window. Two scripts are made available for this purpose:
 
-##### 📄[`IL_LayerToggle.cs`](wiki/IL_LayerToggle)
+##### 📄[`IL_LayerToggle.cs`](IL_LayerToggle)
 
-This script allows you to directly control a given layer. Select the layer you wish to control, and you will then be able to activate/deactivate it either automatically when the `OnStart()` or `OnDestroy()` event methods are called, or manually by calling the [`Activate()`](wiki/IL_LayerToggle#activate) or [`Deactivate()`](wiki/IL_LayerToggle#deactivate) methods from a script or a [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html).
+This script controls a selected layer. It can activate it in `Start()` and deactivate it in `OnDestroy()`, or you can call [`Activate()`](IL_LayerToggle#activate) and [`Deactivate()`](IL_LayerToggle#deactivate) from code or a [UnityEvent🔗](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html).
 
-##### 📄[`IL_LayeredAction.cs`](wiki/IL_LayeredAction)
+##### 📄[`IL_LayeredAction.cs`](IL_LayeredAction)
 
-This script serves to give you full control over a [LayeredAction](wiki/LayeredAction).
+This script exposes a [LayeredAction](LayeredAction) and a UnityEvent in the Inspector.
 
-It will let you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) to a specific Layer, and then control both the layer and InputAction either automatically when the `OnStart()` or `OnDestroy()` event methods are called, or manually using the following methods:
+It lets you assign an InputAction to a layer. Its toggles can activate the layer in `Awake()`, enable the input in `Start()`, and clean up in `OnDestroy()`. Manual methods are also available:
 
-- [`ActivateLayer()`](wiki/IL_LayeredActionBase#activatelayer)
-- [`DeactivateLayer()`](wiki/IL_LayeredActionBase#deactivatelayer)
-- [`Enable()`](wiki/IL_LayeredActionBase#enable)
-- [`Disable()`](wiki/IL_LayeredActionBase#disable)
-- [`DisableActionMap()`](wiki/IL_LayeredActionBase#disableactionmap) _(The action's parent ActionMap is automatically enabled when calling [`Enable()`](wiki/IL_LayeredActionBase#enable).)_
+- [`ActivateLayer()`](IL_LayeredActionBase#activatelayer)
+- [`DeactivateLayer()`](IL_LayeredActionBase#deactivatelayer)
+- [`Enable()`](IL_LayeredActionBase#enable)
+- [`Disable()`](IL_LayeredActionBase#disable)
+- [`DisableActionMap()`](IL_LayeredActionBase#disableactionmap) _(Removes this wrapper's map registration; disables the map only after its last registration is removed.)_
+
+Hiding or disabling a GameObject does not automatically deactivate its layer. Call `DeactivateLayer()` when closing a panel if the object is not destroyed.
 
 #### – Code
 
 When using InputLayers through code directly, you will mainly be dealing with two elements:
 
-##### 📄[`LayeredAction`](wiki/LayeredAction)
+##### 📄[`LayeredAction`](LayeredAction)
 
 By including a serialized LayeredAction field your scripts, the Inspector will expose some dropdowns allowing you to assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) to a specific Layer.
 
 This will allow you to manage both your InputAction directly, and control the associated layer using the LayeredAction's public `_layer` field.
 
-> It is likely that you will have multiple LayeredActions are assigned to the same layer; activating/deactivating the layer with `LayeredAction._layer.Activate();` and `LayeredAction._layer.Deactivate();` only needs to be done with one of them.
+> When multiple LayeredActions share a layer, one owner should activate/deactivate it using an instance, such as `_confirmAction._layer.Activate()` and `_confirmAction._layer.Deactivate()`.
 
-From this point on, you can use the [`Enable()`](wiki/LayeredAction#enable) and [`Disable()`](wiki/LayeredAction#disable) methods (usually in your `OnStart()` and `OnDestroy()` event methods) to activate/deactivate the script. And, importantly, you can register callbacks to react to the action being pressed using the [`onPerformedEvent`](wiki/LayeredAction#onperformedevent), [`onStartedEvent`](wiki/LayeredAction#onstartedevent) and [`onCanceledEvent`](wiki/LayeredAction#oncanceledevent) events (see [here](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html#UnityEngine_InputSystem_InputAction_started) to understand the difference between them).
+Use [`Enable()`](LayeredAction#enablebool-bool) and [`Disable()`](LayeredAction#disablebool-bool), usually in `Start()` and `OnDestroy()`, to register/unregister InputAction callbacks. Unlike the component's `Enable()`, a plain `LayeredAction.Enable()` does not enable the underlying input unless you pass `enableMap: true` or `enableAction: true`.
+
+Subscribe to [`onPerformedEvent`](LayeredAction#onperformedevent), [`onStartedEvent`](LayeredAction#onstartedevent), or [`onCanceledEvent`](LayeredAction#oncanceledevent) with `Subscribe(callback, false)` and dispose the returned token during cleanup. These are [BindableActions](BindableAction), not C# events. See Unity's [action callbacks](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/manual/Actions.html#action-callbacks) for the phase differences.
 
 This allows you to run some code when the action is performed AND the layer it is assigned to is currently active.
 
-##### 📄[`IL_ScriptableRefs`](wiki/IL_ScriptableRefs)
+For analog values, use [LayeredAction_Float](LayeredAction_Float), [LayeredAction_Vector2](LayeredAction_Vector2), or [LayeredAction_Vector3](LayeredAction_Vector3). They notify on each selected update tick while input is non-default, and once with the default value when that loop detects input stopping. See [stateful polling behavior](LayeredActionStateful#polling-behavior).
 
-This singleton ScriptableObject is the central reference point used behind the hood by InputLyaers. In some cases, you may wish to reference it directly in order to:
+##### 📄[`IL_ScriptableRefs`](IL_ScriptableRefs)
 
-- React to events such as [`r_onActiveLayerChanged`](wiki/IL_ScriptableRefs#r_onactivelayerchanged) or [`r_onCurrentPriorityLayerChanged`](wiki/IL_ScriptableRefs#r_oncurrentprioritylayerchanged).
+This singleton ScriptableObject stores InputLayers configuration and runtime state. You can use it to:
+
+- React to events such as [`r_onActiveLayerChanged`](IL_ScriptableRefs#r_onactivelayerchanged) or [`r_onCurrentPriorityLayerChanged`](IL_ScriptableRefs#r_oncurrentprioritylayerchanged).
 - Access core systems such as the `r_priorities` list which contains the hierarchy of priorities/layers defined in the main InputLayers configuration window.
-- Check what layers/priorities are currently active using [`r_activeLayer`](wiki/IL_ScriptableRefs#r_activelayer) and [`r_activePriorityLayer`](wiki/IL_ScriptableRefs#r_activeprioritylayer).
+- Check what layers/priorities are currently active using [`r_activeLayer`](IL_ScriptableRefs#r_activelayer) and [`r_activePriorityLayer`](IL_ScriptableRefs#r_activeprioritylayer).
 
-> **Note:** This script functions as a singleton, so any property starting with `r_` can be accessed directly (ex: `IL_ScriptableRefs.r_activeLayer`), while any method or a public property without the prefix will need to be called using the `Instance` reference (ex: `IL_ScriptableRefs.Instance.GetLayerByName("Base")`).
+> **Note:** Members starting with `r_` are static (for example, `IL_ScriptableRefs.r_activeLayer`). Instance methods use `Instance`, as in `IL_ScriptableRefs.Instance.GetLayerByName("Base")`. The editor-only `GetLayerNames()` method is also static despite having no `r_` prefix.
 
 ## 💡 Guides & Tips
 
-##### 📖[Installation Guide](wiki/Installation-Guide)
+##### 📖[Installation Guide](Installation-Guide)
 
 The steps on how to install InputLayers.
 
-##### 📖[Getting Started](wiki/Getting-Started)
+##### 📖[Getting Started](Getting-Started)
 
 Covers all the basic ways to use InputLayers.
 
-##### 📖[Extra Resources](wiki/Extra-Resources)
+##### 📖[Extra Resources](Extra-Resources)
 
 Describes some of the underlying systems used by InputLayers that you may wish to make use of.
 
 ## 🛠️ Codebase
 
-All core InputLayer scripts are stored in the `/Lowry/UI/InputLayers/_Scripts/` folder:
+Core InputLayers scripts are stored under `Assets/Lowry/UI/InputLayers/_Scripts/`, including its `Stateful` and `ScriptableObjects` subfolders:
 
-##### 📄[`IL_LayeredAction.cs`](wiki/IL_LayeredAction)
+##### 📄[`IL_LayeredAction.cs`](IL_LayeredAction)
 
-##### 📄[`IL_LayeredActionBase.cs`](wiki/IL_LayeredActionBase)
+##### 📄[`IL_LayeredActionStateful.cs`](IL_LayeredActionStateful)
 
-##### 📄[`IL_LayerToggle.cs`](wiki/IL_LayerToggle)
+##### 📄[`IL_LayeredAction_Float.cs`](IL_LayeredAction_Float)
 
-##### 📄[`InputLayer.cs`](wiki/InputLayer)
+##### 📄[`IL_LayeredAction_Vector2.cs`](IL_LayeredAction_Vector2)
 
-##### 📄[`LayeredAction.cs`](wiki/LayeredAction)
+##### 📄[`IL_LayeredAction_Vector3.cs`](IL_LayeredAction_Vector3)
 
-##### 📄[`LayeredUnityAction.cs`](wiki/LayeredUnityAction)
+##### 📄[`IL_LayeredActionBase.cs`](IL_LayeredActionBase)
 
-##### 📄[`IL_Action.cs`](wiki/IL_Action)
+##### 📄[`IL_LayerToggle.cs`](IL_LayerToggle)
 
-##### 📄[`IL_Layer.cs`](wiki/IL_Layer)
+##### 📄[`InputLayer.cs`](InputLayer)
 
-##### 📄[`IL_PriorityLayer`](wiki/IL_PriorityLayer)
+##### 📄[`LayeredAction.cs`](LayeredAction)
 
-##### 📄[`IL_ScriptableRefs.cs`](wiki/IL_ScriptableRefs)
+##### 📄[`LayeredActionStateful.cs`](LayeredActionStateful)
+
+##### 📄[`LayeredAction_Float.cs`](LayeredAction_Float)
+
+##### 📄[`LayeredAction_Vector2.cs`](LayeredAction_Vector2)
+
+##### 📄[`LayeredAction_Vector3.cs`](LayeredAction_Vector3)
+
+##### 📄[`LayeredUnityAction.cs`](LayeredUnityAction)
+
+##### 📄[`IL_Action.cs`](IL_Action)
+
+##### 📄[`IL_Layer.cs`](IL_Layer)
+
+##### 📄[`IL_PriorityLayer.cs`](IL_PriorityLayer)
+
+##### 📄[`IL_ScriptableRefs.cs`](IL_ScriptableRefs)
+
+##### 📄[`IL_InputLayersRuntimeManager.cs`](IL_InputLayersRuntimeManager)
 
 All other included files are dependencies, custom editor displays, and tools used for the sample scenes that you are unlikely to need to interact with directly.

@@ -6,43 +6,47 @@ public readonly struct StackableListPopResults<T>
 
 ## 💡General Information
 
-Used to indicate when a [StackableList](StackableList).[Pop(T)](StackableList#PopT) method call resulted in the item being:
+Describes the result of [StackableList<T>.Pop(T)](StackableList#popt). `T` has no generic constraints. It does not contain the removed item.
 
-- Removed from the top, and the top spot taken by another item.
-- Removed from the top, but the list is now empty.
-- Removed from anywhere but the top of the list.
-- Not found in the list.
+| `result` | Meaning | `item` returned by `Pop` |
+| --- | --- | --- |
+| `removedFromTop_Replaced` | The top item was removed and another item is now on top. | The new top item. |
+| `removedFromTop_Empty` | The top item was removed and the list is now empty. | `default(T)`. |
+| `removed` | An item below the top was removed. | `default(T)`. |
+| `notFound` | No equal item was found. | `default(T)`. |
 
 ## 📄Properties
 
 ### item
 
 ```csharp
-public T item { get {...} }
+public T item { get; }
 ```
 
-> Used to store the new item at the top of the [StackableList](StackableList) if the item that was [StackableList](StackableList).[Pop(T)](StackableList#PopT)ed was previously at the top.
+> The value supplied to the constructor. For results returned by `Pop`, this is the new top only when `result` is `removedFromTop_Replaced`; otherwise it is `default(T)`. Check `result`, since the new top can itself be a default value.
 
 ### result
 
 ```csharp
-public StackableList<T>.PopResult result { get {...} }
+public StackableList<T>.PopResult result { get; }
 ```
 
-> Used to store the type of result a [StackableList](StackableList).[Pop(T)](StackableList#PopT) action resulted in in the form of a [StackableList](StackableList).[PopResult](StackableList#PopResult).
+> The [PopResult](StackableList#popresult) supplied to the constructor.
 
 ## 📄Constructor
 
 ```csharp
-public StackableListPopResults (T item_, StackableList<T>.PopResult result_) {...}
+public StackableListPopResults (T item_, StackableList<T>.PopResult result_)
 ```
+
+Assigns both properties without validation. Manually constructed results need not follow the combinations returned by `Pop`. A default-initialized struct has `item = default(T)` and `result = notFound`.
 
 ## 📄Methods
 
 ### ToString()
 
 ```csharp
-public override string ToString () {...}
+public override string ToString ()
 ```
 
-> **_Returns:_ a human-readable string representing the object.**
+> **_Returns:_** `$"(item = {item}, result = {result})"`.

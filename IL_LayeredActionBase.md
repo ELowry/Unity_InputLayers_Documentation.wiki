@@ -4,7 +4,7 @@
 public abstract class IL_LayeredActionBase<T> : MonoBehaviour where T : LayeredAction
 ```
 
-> **For use in the Inspector only.**  
+> **Designed for Inspector-based use.**  
 > A common abstract base class for all implementations of [LayeredAction](LayeredAction) for inspector-based use.
 
 ## 💡General Information
@@ -13,7 +13,13 @@ This abstract class contains the core logic for exposing [LayeredAction](Layered
 
 By inheriting from this class, you can create custom components that manage different subsets of a `LayeredAction`, allowing them to be automatically enabled/disabled and having their associated [IL_Layer](IL_Layer) activated/deactivated during Unity's lifecycle events (like `Start` and `OnDestroy`).
 
-If you are just looking to use a standard action, you should use the [IL_LayeredAction](IL_LayeredAction) component.
+The base class activates the layer in `Awake()` and enables the wrapper in `Start()`, according to the toggles below. Concrete components implement destruction cleanup. There is no automatic `OnEnable()`/`OnDisable()` handling: disabling the component or GameObject is not the same as calling its `Disable()` method.
+
+This base class has two primary branches of implementations for use in the inspector:
+
+- **Discrete Actions:** [`IL_LayeredAction`](IL_LayeredAction) is used for standard, single-fire input actions (e.g., button presses).
+- **Stateful (Continuous) Actions:** [`IL_LayeredActionStateful<TAction, TValue>`](IL_LayeredActionStateful) is used for continuous inputs.  
+  Available concrete implementations include [`IL_LayeredAction_Float`](IL_LayeredAction_Float), [`IL_LayeredAction_Vector2`](IL_LayeredAction_Vector2), and [`IL_LayeredAction_Vector3`](IL_LayeredAction_Vector3).
 
 ## 📄Properties
 
@@ -23,8 +29,7 @@ If you are just looking to use a standard action, you should use the [IL_Layered
 protected abstract T __layeredAction { get; }
 ```
 
-> Defines the [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) that will trigger the events if the correct [IL_Layer](IL_Layer) is active.  
-> Must be implemented by derived classes to provide the specific `LayeredAction` instance.
+> Supplies the `LayeredAction` instance managed by this component. Derived classes must implement it. The wrapper selects the InputAction and filters it by layer.
 
 ## 📄Fields
 
@@ -34,7 +39,7 @@ protected abstract T __layeredAction { get; }
 private bool _enableOnStart = true;
 ```
 
-> If `true`, the [LayeredAction](LayeredAction) provided by [\_\_layeredAction](#__layeredaction) will remain enabled when the object is loaded.
+> If `true`, enables the [LayeredAction](LayeredAction) provided by [\_\_layeredAction](#__layeredaction) in `Start()`.
 
 ### \_enableActionMapOnStart
 
@@ -42,7 +47,7 @@ private bool _enableOnStart = true;
 private bool _enableActionMapOnStart = true;
 ```
 
-> If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) associated with [\_\_layeredAction](#__layeredaction) will be enabled when the object is loaded.
+> If `true`, enables the associated InputActionMap when `_enableOnStart` runs in `Start()`.
 
 ### \_enableInputActionOnStart
 
@@ -50,7 +55,7 @@ private bool _enableActionMapOnStart = true;
 private bool _enableInputActionOnStart = true;
 ```
 
-> If `true`, the `InputAction` part of the [\_\_layeredAction](#__layeredaction) will be enabled when the object is loaded.
+> If `true`, enables the individual InputAction when `_enableOnStart` is `true` and `_enableActionMapOnStart` is `false`. Enabling the map already enables its actions.
 
 ### \_disableOnDestroy
 
@@ -66,7 +71,7 @@ protected bool _disableOnDestroy = true;
 protected bool _disableActionMapOnDestroy = false;
 ```
 
-> If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) associated with the [\_\_layeredAction](#__layeredaction) will be disabled when the object is destroyed.
+> If `true` and `_disableOnDestroy` is `true`, removes the wrapper's map registration on destruction. The map is disabled only when its last registration is removed.
 
 ### \_disableInputActionOnDestroy
 
@@ -74,7 +79,7 @@ protected bool _disableActionMapOnDestroy = false;
 protected bool _disableInputActionOnDestroy = false;
 ```
 
-> If `true`, the `InputAction` part of the [\_\_layeredAction](#__layeredaction) will be disabled when the object is destroyed.
+> If `true`, disables the individual InputAction on destruction when `_disableOnDestroy` is `true` and `_disableActionMapOnDestroy` is `false`. Other wrappers sharing that InputAction are affected.
 
 ### \_activateLayerOnStart
 
@@ -82,7 +87,7 @@ protected bool _disableInputActionOnDestroy = false;
 private bool _activateLayerOnStart = true;
 ```
 
-> If `true`, the [IL_Layer](IL_Layer) associated with [\_\_layeredAction](#__layeredaction) will be activated when the object is loaded.
+> If `true`, activates the associated [IL_Layer](IL_Layer) in `Awake()`, despite the field's `OnStart` name.
 
 ### \_deactivateLayerOnDestroy
 
@@ -134,7 +139,7 @@ public abstract void DisableWithParameters (bool disableActionMap, bool disableI
 public void DisableActionMap ()
 ```
 
-> Disables the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) that [\_\_layeredAction](#__layeredaction) belongs to.
+> Removes the wrapper's map registration through `LayeredAction.DisableMap()`. The map is disabled only when its last registration is removed.
 
 ### ActivateLayer()
 

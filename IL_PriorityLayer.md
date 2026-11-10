@@ -4,15 +4,15 @@
 public sealed class IL_PriorityLayer
 ```
 
-> Used in [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities) to have layers separated by priority levels. Higher priority levels (later in the list) always take precedent as long as they have [IL_ScriptableRefs](IL_ScriptableRefs).[r_activeLayer](IL_ScriptableRefs#r_activeLayer).
+> Used in [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities) to separate layers by priority. Higher priorities (later in the list) take precedence while their [\_activeLayers](#_activelayers) stack is non-empty.
 
 ## 💡General Information
 
 This class is used to handle InputLayer **priorities**.
 
-Priorities represent a group of [IL_Layer](IL_Layer)s which will always take precedent over layers stored in a lower priority, regardless of which layer was last activated.
+Priorities represent a group of [IL_Layer](IL_Layer)s whose stacked layers take precedence over layers in a lower priority, regardless of which layer was last activated.
 
-The structure of [IL_ScriptableRefs](IL_ScriptableRefs) ensures that every [IL_Layer](IL_Layer) must belong to an [IL_PriorityLayer](#).
+Layers are configured in a priority's [\_layers](#_layers) list. Activation uses the [cached, name-based priority lookup](IL_ScriptableRefs#getpriorityil_layer), not a fresh search of that list.
 
 This class exposes a custom property drawer for the Unity Inspector that is used for the InputLayers editor window.
 
@@ -24,7 +24,7 @@ This class exposes a custom property drawer for the Unity Inspector that is used
 public string _name;
 ```
 
-> Used to display in the [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities) inspector.
+> Used for display in the [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities) inspector. Editor storage refreshes set this to `"Priority {index}"`.
 
 ### \_layers
 
@@ -40,14 +40,14 @@ public List<IL_Layer> _layers;
 public readonly StackableList<IL_Layer> _activeLayers;
 ```
 
-> The layers within this priority which are currently being used.
+> The activation stack for this priority, ordered by activation. After activation or deactivation, the manager scans priorities from highest to lowest and selects the top layer of the first non-empty stack; the other entries remain queued. If all stacks are empty, the selected layer and current priority are `null`. Removing a waiting entry does not invoke activation or deactivation events.
 
 ## 📄Properties
 
 ### \_hasActiveLayers
 
 ```csharp
-public bool _hasActiveLayers { get {...} }
+public bool _hasActiveLayers => _activeLayers.Count > 0;
 ```
 
 > _**Returns:** `true` unless [\_activeLayers](#_activelayers) is empty._

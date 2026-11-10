@@ -33,7 +33,7 @@ public string name;
 public readonly IL_Layer _layer { get {...} }
 ```
 
-> Returns a direct reference to the [IL_Layer](IL_Layer) that this structure represents.
+> Resolves [name](#name) through [GetLayerByName](IL_ScriptableRefs#getlayerbynamestring) on each access. The lookup uses the manager's cache, not a reference stored in this struct. Returns `null` for a null, empty, or unknown name, or when the singleton is unavailable.
 
 ### onActivated
 
@@ -41,7 +41,7 @@ public readonly IL_Layer _layer { get {...} }
 public event Action onActivated { add {...} remove {...} }
 ```
 
-> The event that gets triggered when the [\_layer](#_layer) is activated.
+> Forwards subscriptions to [\_layer](#_layer).[onActivated](IL_Layer#onactivated). Adding or removing a handler requires a resolvable layer name.
 
 ### onDeactivated
 
@@ -49,7 +49,7 @@ public event Action onActivated { add {...} remove {...} }
 public event Action onDeactivated { add {...} remove {...} }
 ```
 
-> The event that gets triggered when the [\_layer](#_layer) is deactivated.
+> Forwards subscriptions to [\_layer](#_layer).[onDeactivated](IL_Layer#ondeactivated). Adding or removing a handler requires a resolvable layer name.
 
 ### \_priority
 
@@ -57,8 +57,8 @@ public event Action onDeactivated { add {...} remove {...} }
 public readonly int? _priority { get {...} }
 ```
 
-> The id of the [IL_PriorityLayer](IL_PriorityLayer) that this layer belongs to within [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities).  
-> Is `null` if the layer does not belong to any [IL_PriorityLayer](IL_PriorityLayer).
+> The cached zero-based index of this layer's [IL_PriorityLayer](IL_PriorityLayer) within [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities).  
+> Is `null` if the name cannot be resolved or the layer has no cached priority entry.
 
 ### \_isActive
 
@@ -85,8 +85,8 @@ public readonly bool _isActiveUnsafe { get {...} }
 public readonly bool _isEnabled { get {...} }
 ```
 
-> `true` when this layer is enabled.  
-> **IMPORTANT:** _It may not be active._
+> `true` when the resolved layer has a cached priority and is either the selected layer or present in that priority's activation stack. This check does not exclude the activation frame.  
+> **IMPORTANT:** _It may not be active._ Returns `false` when the layer cannot be resolved or has no cached priority.
 
 ## 📄Methods
 
@@ -102,7 +102,7 @@ public readonly bool? Activate () {...}
 >
 > - _`true` when the layer has been activated (or was already active)._
 > - _`false` when the layer has not been activated (it will still be added to the relevant stack)._
-> - _`null` when the layer isn't present inside any of the [IL_ScriptableRefs](IL_ScriptableRefs).[r_priorities](IL_ScriptableRefs#r_priorities)._
+> - _`null` when the name cannot be resolved or the resolved layer has no [cached priority](IL_ScriptableRefs#getpriorityil_layer)._
 
 ### Deactivate()
 
@@ -110,7 +110,7 @@ public readonly bool? Activate () {...}
 public readonly void Deactivate () {...}
 ```
 
-> Deactivates the [\_layer](#_layer).
+> Removes the [\_layer](#_layer) from its activation stack and selects the top layer of the highest non-empty priority. Removing the selected layer notifies it of deactivation and any replacement of activation. If no layers remain, the selected layer and current priority become `null`. Removing a waiting layer does not invoke activation or deactivation events.
 
 ## 📄Constructors
 
@@ -120,7 +120,7 @@ public readonly void Deactivate () {...}
 public InputLayer (string name_) {...}
 ```
 
-> Sets the layer reference using a layer name `string`.
+> Stores the layer name without validating or registering it. Use a non-empty name already present in the layer lookup cache to reference a configured layer.
 
 ### InputLayer(IL_Layer)
 
@@ -128,8 +128,14 @@ public InputLayer (string name_) {...}
 public InputLayer (IL_Layer layer) {...}
 ```
 
-> Sets the layer reference using a direct reference to an [IL_Layer](IL_Layer).
+> Copies `layer.name` from a non-null [IL_Layer](IL_Layer); it does not retain the object reference or register the layer.
 
 ## 📒Notes
 
-All the `IComparable` and `IEquatable` implementations are built by comparing [name](#name) values as it is used as the reference to this structure's underlying [IL_Layer](IL_Layer).
+Equality, hashing, and comparisons use stored names with ordinal semantics; they do not resolve layers or require the singleton. Unknown names can be compared and hashed safely. Default-constructed `InputLayer` values have null names and compare equal to each other.
+
+All `CompareTo` overloads use ordinal name ordering. The object overload accepts `InputLayer` and `IL_Layer` values, returns a positive value for `null`, and rejects unsupported types with `ArgumentException`. Comparing to a null `IL_Layer` also returns a positive value.
+
+Cross-type `==` and `!=` operators with `IL_Layer` compare the stored name to the non-null layer's name. A null `IL_Layer` is not equal to any `InputLayer`, including a default value. `Equals(object)` accepts only another `InputLayer`, preserving symmetric object equality; it returns `false` for null or an `IL_Layer` object.
+
+A default-constructed `InputLayer` has a null name and is not a configured layer reference. Changing `name` after subscribing to events does not move the subscription to the new layer.

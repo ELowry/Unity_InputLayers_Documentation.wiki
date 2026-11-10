@@ -6,12 +6,12 @@ public sealed class IL_LayeredAction : IL_LayeredActionBase<LayeredAction>
 
 > Extends the [IL_LayeredActionBase](IL_LayeredActionBase) class, which it inherits most of its configuration and workflow logic from.
 
-> **For use in the Inspector only.**  
+> **Designed for Inspector-based use.**  
 > Allows the use of [LayeredAction](LayeredAction)s in the Unity inspector.
 
 ## 💡General Information
 
-This script is designed to expose a [LayeredAction](LayeredAction) in the Unity Inspector.
+This script is designed to expose a discrete [LayeredAction](LayeredAction) in the Unity Inspector.
 
 It lets you assign a Unity [InputAction🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html) to a specific [IL_Layer](IL_Layer), and then control both the layer and InputAction through configuring its [fields](#fields) in the inspector and by calling its public [methods](#methods).
 
@@ -43,20 +43,29 @@ private LayeredAction _layeredAction;
 private ActionEventType _eventTypeUsed = ActionEventType.performed;
 ```
 
-> Determines whether [\_onEventTriggered](#_oneventtriggered) will trigger when the [\_layeredAction](#_layeredaction)'s [onStartedEvent](LayeredAction#onStartedEvent), [onPerformedEvent](LayeredAction#onPerformedEvent) or [onCanceledEvent](LayeredAction#onCanceledEvent) is called.
+> Selects whether [\_onEventTriggered](#_oneventtriggered) responds to notifications from [onStartedEvent](LayeredAction#onstartedevent), [onPerformedEvent](LayeredAction#onperformedevent), or [onCanceledEvent](LayeredAction#oncanceledevent). Repeated equal contexts still notify through `BindableAction.Invoke`.
 
 ### \_onEventTriggered
 
 ```csharp
 private UnityEvent _onEventTriggered;
 ```
-> Will be triggered when [\_layeredAction](#_layeredaction)'s event corresponding to the value of [\_eventTypeUsed](#_eventtypeused) is called IF its corresponding [IL_Layer](IL_Layer) is active.
 
-*(See [IL_LayeredActionBase](IL_LayeredActionBase#fields) for the extensive list of inherited inspector configuration fields).*
+> Invoked when the selected bindable action notifies its subscribers while the corresponding layer is active.
+
+### _actionSubscription
+
+```csharp
+private IDisposable _actionSubscription;
+```
+
+> Tracks subscription to the underlying layered action event for safe disposal.
+
+_(See [IL_LayeredActionBase](IL_LayeredActionBase#fields) for the extensive list of inherited inspector configuration fields)._
 
 ## 📄Methods
 
-*(See [IL_LayeredActionBase](IL_LayeredActionBase#methods) for the documentation of inherited lifecycle methods, including `Enable()`, `Disable()`, `ActivateLayer()`, `DisableActionMap()` and more).*
+_(See [IL_LayeredActionBase](IL_LayeredActionBase#methods) for the documentation of inherited lifecycle methods, including `Enable()`, `Disable()`, `ActivateLayer()`, `DisableActionMap()` and more)._
 
 ### EnableWithParameters(bool, bool)
 
@@ -64,13 +73,13 @@ private UnityEvent _onEventTriggered;
 public override void EnableWithParameters (bool enableActionMap, bool enableInputAction)
 ```
 
-> Enables this script's <see cref="_layeredAction"/> and registers the appropriate event based on <see cref="_eventTypeUsed"/>.
+> Disposes the previous forwarding subscription, subscribes to the selected [BindableAction](BindableAction) without invoking the callback immediately, then enables [\_layeredAction](#_layeredaction). Repeated calls do not duplicate the forwarding subscription.
 >
 > **Parameters:**
 >
 > - **enableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be enabled.  
-> The map will remain enabled as long as [LayeredAction](LayeredAction)s that belong to it are enabled.
-> - **enableInputAction**: If `true`, the action will be "manually" enabled.
+>   The wrapper is registered with `IL_ScriptableRefs.AddMap`, which enables all actions in the map on a new registration.
+> - **enableInputAction**: If `true` and `enableActionMap` is `false`, enables the individual InputAction.
 
 ### DisableWithParameters(bool, bool)
 
@@ -78,13 +87,14 @@ public override void EnableWithParameters (bool enableActionMap, bool enableInpu
 public override void DisableWithParameters (bool disableActionMap, bool disableInputAction)
 ```
 
-> Disables this script's <see cref="_layeredAction"/> and unregisters the appropriate event based on <see cref="_eventTypeUsed"/>.
+> Disposes the saved subscription token and unregisters [\_layeredAction](#_layeredaction)'s InputAction callbacks.
 >
 > **Parameters:**
 >
-> - **disableActionMap**: If `true`, the [InputActionMap🔗](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputActionMap.html) this action belongs to will be disabled.  
-> The map will remain enabled as long as [LayeredAction](LayeredAction)s that belong to it are enabled.
-> - **disableInputAction**: If `true`, the action will be "manually" disabled.
+> - **disableActionMap**: If `true`, removes this wrapper's map registration. The map is disabled only when its last registration is removed.
+> - **disableInputAction**: If `true` and `disableActionMap` is `false`, disables the individual InputAction, including for other wrappers sharing it.
+
+The forwarding subscription is disposed before the underlying action is disabled. Cancellation caused by that disabling therefore does not invoke this component's `_onEventTriggered` UnityEvent, even when `_eventTypeUsed` is `canceled`.
 
 ### OnEventTriggered(CallbackContext)
 
