@@ -24,7 +24,8 @@ public enum ListChangeType
 {
 	Added,
 	Removed,
-	Cleared
+	Cleared,
+	Replaced
 }
 ```
 
@@ -40,23 +41,28 @@ The enum is nested in `BindableList<T>`.
 public readonly struct ListChangeEvent<U>
 {
 	public readonly ListChangeType _changeType;
+	public readonly int _index;
 	public readonly U _item;
+	public readonly U _previousItem;
 
-	public ListChangeEvent (ListChangeType changeType_, U item_ = default)
+	public ListChangeEvent (ListChangeType changeType_, int index_ = -1, U item_ = default, U previousItem_ = default)
 	{
 		_changeType = changeType_;
+		_index = index_;
 		_item = item_;
+		_previousItem = previousItem_;
 	}
 }
 ```
 
 This struct is nested in `BindableList<T>`. `_changeType` and `_item` are readonly fields, not properties. List notifications use `BindableList<T>.ListChangeEvent<T>`.
 
-| Change type | `_item` |
-| --- | --- |
-| `Added` | The added item. |
-| `Removed` | The argument passed to `Remove`, or the stored item removed by `RemoveAt`. |
-| `Cleared` | `default(T)`. |
+| Change type | `_item`                                                                    | `_index`                     | `_previousItem`       |
+| ----------- | -------------------------------------------------------------------------- | ---------------------------- | --------------------- |
+| `Added`     | The added item.                                                            | The new position index.      | `default(T)`          |
+| `Removed`   | The argument passed to `Remove`, or the stored item removed by `RemoveAt`. | The former position index.   | `default(T)`          |
+| `Cleared`   | `default(T)`                                                               | `-1`                         | `default(T)`          |
+| `Replaced`  | The new item.                                                              | The replaced position index. | The overwritten item. |
 
 ## 📄Properties
 
@@ -94,6 +100,7 @@ Creates an empty list or copies the elements of `collection` in enumeration orde
 ```csharp
 public void Add (T item)
 public void AddRange (IEnumerable<T> collection)
+public void ReplaceAt (int index, T item)
 public bool Remove (T item)
 public void RemoveAt (int index)
 public void Clear ()
@@ -102,16 +109,17 @@ public int IndexOf (T item)
 public IEnumerator<T> GetEnumerator ()
 ```
 
-| Method | Behavior |
-| --- | --- |
-| `Add` | Appends one item, then sends an `Added` notification. |
-| `AddRange` | Copies the collection into a temporary `List<T>`, then appends and notifies once per copied item. An empty collection sends no notifications. |
-| `Remove` | Removes the first equal item and sends a `Removed` notification. Returns `true` if an item was removed; otherwise returns `false` without notifying. |
-| `RemoveAt` | Removes the indexed item and sends a `Removed` notification. Invalid indexes are silently ignored, unlike `List<T>.RemoveAt`. |
-| `Clear` | Clears the list and sends one `Cleared` notification, even if the list was already empty. |
-| `Contains` | Returns whether an equal item exists; sends no notification. |
-| `IndexOf` | Returns the first equal item's zero-based index, or `-1`; sends no notification. |
-| `GetEnumerator` | Enumerates items in index order. Nongeneric enumeration is also supported. Changing the list invalidates its enumerators. |
+| Method          | Behavior                                                                                                                                             |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Add`           | Appends one item, then sends an `Added` notification.                                                                                                |
+| `AddRange`      | Copies the collection into a temporary `List<T>`, then appends and notifies once per copied item. An empty collection sends no notifications.        |
+| `ReplaceAt`     | Replaces the item at a given index with a new value, sending a single `Replaced` notification containing both the new and previous items.            |
+| `Remove`        | Removes the first equal item and sends a `Removed` notification. Returns `true` if an item was removed; otherwise returns `false` without notifying. |
+| `RemoveAt`      | Removes the indexed item and sends a `Removed` notification. Invalid indexes are silently ignored, unlike `List<T>.RemoveAt`.                        |
+| `Clear`         | Clears the list and sends one `Cleared` notification, even if the list was already empty.                                                            |
+| `Contains`      | Returns whether an equal item exists; sends no notification.                                                                                         |
+| `IndexOf`       | Returns the first equal item's zero-based index, or `-1`; sends no notification.                                                                     |
+| `GetEnumerator` | Enumerates items in index order. Nongeneric enumeration is also supported. Changing the list invalidates its enumerators.                            |
 
 Notifications run synchronously after each change. Changes are not rolled back if a callback throws. `AddRange` snapshots its input before adding anything, so passing the list itself or an enumerable backed by it is supported. An enumeration failure while creating the snapshot adds no items. A `null` collection throws `ArgumentNullException`.
 
@@ -157,7 +165,8 @@ Requires a valid `list` and `owner`; both are checked before subscribing. The ow
 protected void BindList<T> (BindableList<T> list, Action<BindableList<T>.ListChangeEvent<T>> callback)
 ```
 
-`LowryBehaviour.BindList` delegates to the `BindTo` extension and unsubscribes on destruction. `LowryScriptable.BindList` stores the subscription in an internal list and disposes stored subscriptions in its protected virtual `OnDisable` and `OnDestroy` methods.
+`LowryBehaviour.BindList` delegates to the `BindTo` extension and unsubscribes on destruction.  
+`LowryScriptable.BindList` stores the subscription in an internal list and disposes stored subscriptions in its protected virtual `OnDisable` and `OnDestroy` methods.
 
 Derived `LowryScriptable` classes that override `OnDisable` or `OnDestroy` must call the corresponding base method to preserve cleanup. There is no `BindTo` extension overload for a `LowryScriptable` owner.
 

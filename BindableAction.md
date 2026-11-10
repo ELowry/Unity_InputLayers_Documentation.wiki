@@ -89,20 +89,16 @@ Requires a valid `variable` and `owner`; both are checked before subscribing. Th
 
 ### Lowry base-class helpers
 
-`LowryBehaviour` provides:
+`LowryBehaviour` and `LowryScriptable` provide:
 
 ```csharp
 protected void BindAction<T> (BindableAction<T> variable, Action<T> callback, bool invokeOnSubscribe = true)
 ```
 
-It delegates to `BindTo`, so the subscription is disposed when the component is destroyed, not merely disabled.
+`LowryBehaviour.BindAction` delegates to the `BindTo` extension and unsubscribes on destruction.  
+`LowryScriptable.BindAction` stores the subscription in an internal list and disposes stored subscriptions in its protected virtual `OnDisable` and `OnDestroy` methods.
 
-`LowryScriptable` provides:
+Derived `LowryScriptable` classes that override `OnDisable` or `OnDestroy` must call the corresponding base method to preserve cleanup. There is no `BindTo` extension overload for a `LowryScriptable` owner.
 
-```csharp
-protected void Bind<T> (BindableAction<T> variable, Action<T> callback, bool invokeOnSubscribe = true)
-```
+ScriptableObject cleanup does not run in `OnEnable`. Re-establish bindings when the object is enabled again after cleanup.
 
-It subscribes without an immediate callback, records the token in its ownership list, then optionally invokes `callback` with the current value. This lets lifecycle cleanup find the token if the initial callback destroys the owner. If the callback throws, the token is removed, disposed, and the exception rethrown.
-
-Stored bindings are disposed in `OnDisable` and `OnDestroy`, not `OnEnable`. Re-establish them when the ScriptableObject is enabled again. Derived overrides of these cleanup methods must call the corresponding base implementation.
